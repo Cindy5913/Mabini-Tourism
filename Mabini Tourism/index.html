@@ -24,22 +24,92 @@
       font-family: "Poppins", sans-serif;
       color: #fff;
       overflow-x: hidden;
-      background: url("61-anilao-batangas-main-img-new.jpg") no-repeat center center fixed;
+      background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                  url("61-anilao-batangas-main-img-new.jpg") no-repeat center center fixed;
       background-size: cover;
       scroll-behavior: smooth;
     }
 
-    h1, h2, p {
-      text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.8);
-    }
-
     .overlay {
-      background: rgba(0, 0, 0, 0.55);
       min-height: 100vh;
       width: 100%;
     }
+/* FIX FOR AMENITIES CROWDING ON MOBILE - CSS ONLY */
+@media (max-width: 768px) {
+  .accommodation-card .amenities {
+    gap: 10px !important;
+    margin-bottom: 20px !important;
+  }
+  
+  .accommodation-card .amenities span {
+    padding: 5px 8px !important;
+    font-size: 0.9em !important;
+    flex: 0 0 auto !important; /* Changed from flex: 1 */
+    min-width: auto !important; /* Changed from min-width: 0 */
+    white-space: nowrap !important;
+  }
+  
+  .accommodation-card .amenities i {
+    font-size: 0.8em !important;
+  }
+}
 
-    /* HEADER */
+@media (max-width: 576px) {
+  .accommodation-card .amenities {
+    gap: 5px !important;
+  }
+  
+  .accommodation-card .amenities span {
+    padding: 4px 7px !important;
+    font-size: 0.7em !important;
+  }
+  
+  .accommodation-card .amenities i {
+    font-size: 0.75em !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .accommodation-card .amenities {
+    gap: 4px !important;
+    justify-content: flex-start !important; /* Align left for better wrapping */
+  }
+  
+  .accommodation-card .amenities span {
+    padding: 4px 6px !important;
+    font-size: 0.65em !important;
+    flex: 0 0 auto !important; /* Natural size, will wrap naturally */
+  }
+  
+  .accommodation-card .amenities i {  
+    font-size: 0.7em !important;
+  }
+}
+
+@media (max-width: 375px) {
+  .accommodation-card .amenities {
+    gap: 3px !important;
+  }
+  .accommodation-card .amenities span {
+    padding: 3px 5px !important;
+    font-size: 0.6em !important;
+  }
+  
+  .accommodation-card .amenities i {
+    font-size: 0.65em !important;
+  }
+}
+
+/* Override any previous conflicting styles */
+@media (max-width: 576px) {
+  .accommodation-card .amenities span[style*="flex: 1"],
+  .accommodation-card .amenities span[style*="min-width: 0"] {
+    flex: 0 0 auto !important;
+    min-width: auto !important;
+  }
+}
+    
+    /* HEADER - BLUE HOVER */
     header {
       position: fixed;
       top: 0;
@@ -51,16 +121,10 @@
       padding: 15px 40px;
       background: rgba(0, 0, 0, 0.6);
       backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
       color: white;
       z-index: 1000;
       transition: background 0.3s ease;
       flex-wrap: wrap;
-      box-sizing: border-box;
-    }
-
-    header:hover {
-      background: rgba(0, 0, 0, 0.8);
     }
 
     header .logo {
@@ -69,14 +133,12 @@
       gap: 10px;
       font-size: 1.5em;
       font-weight: bold;
-      flex-shrink: 0;
     }
 
     header .logo img {
       height: 50px;
       width: auto;
       border-radius: 50%;
-      box-shadow: 0 0 8px rgba(0, 0, 0, 0.5);
     }
 
     .menu-toggle {
@@ -86,23 +148,17 @@
       color: white;
       font-size: 1.8em;
       cursor: pointer;
-      padding: 8px;
     }
 
-    nav {
-      flex-shrink: 0;
-    }
-
-    header ul {
+    nav ul {
       list-style: none;
       display: flex;
-      flex-wrap: wrap;
       gap: 25px;
       margin: 0;
       padding: 0;
     }
 
-    header ul li a {
+    nav ul li a {
       color: white;
       text-decoration: none;
       font-weight: 600;
@@ -111,186 +167,702 @@
       transition: 0.3s;
     }
 
-    header ul li a:hover,
-    header ul li a.active {
-      background: #ffb703;
-      color: #000;
+    /* CHANGED TO BLUE */
+    nav ul li a:hover,
+    nav ul li a.active {
+      background: #2196F3; /* Blue */
+      color: #fff;
     }
 
-    /* Mobile Navigation */
     @media (max-width: 768px) {
-      header {
-        flex-direction: row;
-        align-items: center;
+    header {
         padding: 15px 20px;
-      }
-
-      .menu-toggle {
+        position: fixed;
+        height: auto;
+        min-height: 70px;
+        transition: all 0.3s ease;
+    }
+    
+    .menu-toggle {
         display: block;
-      }
-
-      nav {
+        background: none;
+        border: none;
+        color: white;
+        font-size: 1.5em;
+        cursor: pointer;
+        position: relative;
+        z-index: 1001;
+        transition: transform 0.3s ease;
+    }
+    
+    .menu-toggle:hover {
+        transform: scale(1.1);
+    }
+    
+    nav ul {
         display: none;
-        width: 100%;
-      }
-
-      nav.active {
-        display: block;
-        margin-top: 10px;
-      }
-
-      header ul {
         flex-direction: column;
-        gap: 15px;
         width: 100%;
-      }
-
-      header ul li a {
-        display: block;
-        padding: 12px 20px;
-        font-size: 1.1em;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        background: rgba(0, 0, 0, 0.95);
+        backdrop-filter: blur(15px);
+        margin: 0;
+        padding: 20px 0;
+        z-index: 999;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    }
+    
+    nav ul.active {
+        display: flex;
+    }
+    
+    nav ul li {
+        width: 100%;
         text-align: center;
-      }
+    }
+    
+    nav ul li a {
+        display: block;
+        padding: 6px 8px;
+        width: 100%;
+        border-radius: 0;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    
+    nav ul li:last-child a {
+        border-bottom: none;
+    }
+    
+    /* Adjust body padding for fixed header */
+    body {
+        padding-top: 70px;
+    }
+    
+    .hero-container {
+        padding: 100px 5% 40px;
+    }
+}
+
+    /* FIXED ALIGNMENT HERO SECTION */
+    .hero-container {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 120px 5% 60px;
+      position: relative;
+      overflow: hidden;
     }
 
-    /* HERO */
-    .hero-split { 
-      display: flex; 
-      align-items: center; 
-      justify-content: center; /* center horizontally */
-      height: 100vh; 
-      padding: 0 5%; 
-      flex-direction: column; /* stack text vertically */
-      text-align: center; /* center text */
-    }
-
-    .hero-left { 
-      flex: none; /* prevent stretching */
-      padding: 0; /* remove extra right padding */
-    }
-
-    .hero-left h1 { 
-      font-size: 3em; 
-      font-weight: 800; 
-      text-transform: uppercase; 
-      letter-spacing: 2px; 
-      transition: transform 0.3s ease, color 0.3s ease; 
-      margin-bottom: 18px; 
-    }
-
-    .hero-left h1:hover { 
-      transform: scale(1.05); 
-      color: #f4a261; 
-    }
-
-    .hero-left .tagline { 
-      font-size: 1.6em; 
-      font-weight: 500; 
-      color: #ffb703; 
-      margin-top: 0; 
-      margin-bottom: 20px; 
-    }
-
-    .hero-left .cta-btn { 
-      margin-top: 25px; 
-      padding: 14px 28px; 
-      background: #f4a261; 
-      color: white; 
-      border-radius: 8px; 
-      text-decoration: none; 
-      font-size: 1.2em; 
-      font-weight: bold; 
-      transition: 0.3s ease; 
-      display: inline-block; 
-    }
-
-    .hero-left .cta-btn:hover { 
-      background: #ee6c4d; 
-      transform: scale(1.1); 
-    }
-
-    .hero-right {
-      display: none; /* hide right side to fully center hero text */
-    }
-
-    /* Floating animation for hero elements */
-    .hero-left h1, .hero-left .tagline, .cta-btn {
-      animation: float 6s ease-in-out infinite;
-    }
-
-    @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-10px); }
-    }
-
-    /* Gradient text effect */
-    .gradient-text {
-      background: linear-gradient(45deg, #ffb703, #ee6c4d, #f4a261);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      background-size: 300% 300%;
-      animation: gradient 5s ease infinite;
-    }
-
-    @keyframes gradient {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
-
-    /* Particle background effect */
-    .particles {
-      position: fixed;
+    /* Hero Background Effects */
+    .hero-bg-elements {
+      position: absolute;
       top: 0;
       left: 0;
       width: 100%;
       height: 100%;
-      pointer-events: none;
       z-index: -1;
     }
 
-    .particle {
+    .floating-shapes {
       position: absolute;
-      background: rgba(255, 255, 255, 0.5);
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .shape {
+      position: absolute;
       border-radius: 50%;
-      animation: float-particle 15s infinite linear;
+      background: rgba(33, 150, 243, 0.1); /* Blue */
+      animation: float 15s infinite linear;
     }
 
-    @keyframes float-particle {
-      0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
-      10% { opacity: 1; }
-      90% { opacity: 1; }
-      100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+    .shape:nth-child(1) {
+      width: 80px;
+      height: 80px;
+      top: 20%;
+      left: 10%;
+      animation-delay: 0s;
     }
 
-    .hero-left .intro {
+    .shape:nth-child(2) {
+      width: 120px;
+      height: 120px;
+      top: 60%;
+      right: 15%;
+      animation-delay: -5s;
+    }
+
+    .shape:nth-child(3) {
+      width: 60px;
+      height: 60px;
+      bottom: 20%;
+      left: 20%;
+      animation-delay: -10s;
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0) rotate(0deg);
+      }
+      33% {
+        transform: translateY(-30px) rotate(120deg);
+      }
+      66% {
+        transform: translateY(15px) rotate(240deg);
+      }
+    }
+
+    /* FIXED ALIGNMENT: Hero Content Layout */
+    .hero-content {
+      display: flex;
+      gap: 40px;
+      width: 100%;
+      max-width: 1400px;
+      margin: 0 auto;
+      align-items: flex-start;
+    }
+
+    /* Main Hero Text - Fixed alignment */
+    .hero-main {
+      flex: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-right: 20px;
+    }
+
+    .hero-title-wrapper {
+      margin-bottom: 30px;
+      width: 100%;
+    }
+
+    .hero-subtitle {
+      display: inline-block;
       font-size: 1.2em;
-      margin-top: 12px;
-      max-width: 600px;
+      color: #2196F3; /* Blue */
+      margin-bottom: 15px;
+      padding: 8px 20px;
+      background: rgba(33, 150, 243, 0.1); /* Blue */
+      border-radius: 50px;
+      border: 1px solid rgba(33, 150, 243, 0.3); /* Blue */
+      animation: subtitleGlow 3s infinite;
+    }
+
+    @keyframes subtitleGlow {
+      0%, 100% { box-shadow: 0 0 10px rgba(33, 150, 243, 0.3); } /* Blue */
+      50% { box-shadow: 0 0 20px rgba(33, 150, 243, 0.6); } /* Blue */
+    }
+
+    .hero-title {
+      font-size: 3.5em;
+      font-weight: 800;
+      line-height: 1.1;
+      margin: 0 0 20px;
+      background: linear-gradient(45deg, #2196F3, #64B5F6, #42A5F5); /* Blue gradient */
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      background-size: 300% 300%;
+      animation: gradientShift 8s ease infinite;
+    }
+
+    @keyframes gradientShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .hero-tagline {
+      font-size: 1.6em;
+      color: #fff;
+      margin-bottom: 30px;
+      line-height: 1.4;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+      width: 100%;
+    }
+
+    .hero-description {
+      font-size: 1.1em;
       line-height: 1.6;
-      color: #f1f1f1;
-      text-shadow: 1px 1px 5px rgba(0,0,0,0.7);
+      color: rgba(255,255,255,0.9);
+      margin-bottom: 40px;
+      max-width: 100%;
+    }
+
+    /* Interactive Stats - Fixed alignment */
+    .hero-stats {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+
+    .stat-item {
+      text-align: center;
+      padding: 12px 20px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 15px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: transform 0.3s ease;
+      cursor: pointer;
+      flex: 1;
+      min-width: 140px;
+    }
+
+    /* CHANGED TO BLUE */
+    .stat-item:hover {
+      transform: translateY(-5px);
+      background: rgba(33, 150, 243, 0.2); /* Blue */
+    }
+
+    .stat-number {
+      display: block;
+      font-size: 2em;
+      font-weight: 800;
+      color: #2196F3; /* Blue */
+      margin-bottom: 5px;
+    }
+
+    .stat-label {
+      font-size: 0.85em;
+      color: rgba(255,255,255,0.8);
+    }
+
+    /* Hero Buttons - Fixed alignment */
+    .hero-actions {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+
+    .btn-primary, .btn-secondary {
+      padding: 14px 28px;
+      font-size: 1em;
+      font-weight: 600;
+      border-radius: 50px;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+      min-width: 180px;
       text-align: center;
     }
 
-    /* Mobile Hero Adjustments */
-    @media (max-width: 768px) {
-      .hero-left h1 {
-        font-size: 2.2em;
+    /* CHANGED TO BLUE */
+    .btn-primary {
+      background: linear-gradient(135deg, #2196F3, #64B5F6); /* Blue */
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(33, 150, 243, 0.4); /* Blue */
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      color: white;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+    }
+
+    /* CHANGED TO BLUE */
+    .btn-secondary:hover {
+      background: rgba(33, 150, 243, 0.25); /* Blue */
+      transform: translateY(-3px);
+      border-color: #2196F3; /* Blue */
+    }
+
+    /* WEATHER WIDGET SIDEBAR - Fixed alignment */
+    .hero-sidebar {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+      min-width: 320px;
+      position: sticky;
+      top: 120px;
+    }
+
+    /* Weather Widget */
+    .weather-widget {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(15px);
+      border-radius: 20px;
+      padding: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+      transition: transform 0.3s ease;
+      width: 100%;
+    }
+
+    .weather-widget:hover {
+      transform: translateY(-5px);
+    }
+
+    .weather-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .weather-title {
+      font-size: 1.1em;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 5px;
+    }
+
+    .weather-location {
+      font-size: 0.85em;
+      color: rgba(255,255,255,0.8);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      width: 100%;
+    }
+
+    .current-weather {
+      text-align: center;
+      margin: 15px 0;
+      width: 100%;
+    }
+
+    .weather-temp {
+      font-size: 3em;
+      font-weight: 800;
+      color: #2196F3; /* Blue */
+      line-height: 1;
+      margin: 10px 0;
+    }
+
+    .weather-icon {
+      font-size: 3.5em;
+      margin: 10px 0;
+      color: #2196F3; /* Blue */
+    }
+
+    .weather-condition {
+      font-size: 1.1em;
+      margin-bottom: 5px;
+    }
+
+    .weather-feels {
+      font-size: 0.9em;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 15px;
+    }
+
+    .weather-details {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 20px;
+      width: 100%;
+    }
+
+    .detail-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 10px;
+      width: 100%;
+    }
+
+    .detail-icon {
+      color: #2196F3; /* Blue */
+      font-size: 1.1em;
+      min-width: 24px;
+    }
+
+    .detail-label {
+      font-size: 0.85em;
+      color: rgba(255,255,255,0.7);
+    }
+
+    .detail-value {
+      font-weight: 600;
+      font-size: 1em;
+    }
+
+    /* Best Time Widget */
+    .best-time-widget {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(15px);
+      border-radius: 20px;
+      padding: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      width: 100%;
+    }
+
+    .best-time-title {
+      font-size: 1.1em;
+      font-weight: 600;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #2196F3; /* Blue */
+    }
+
+    .time-periods {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .period-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 15px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 10px;
+      transition: background 0.3s ease;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    /* CHANGED TO BLUE */
+    .period-item:hover {
+      background: rgba(33, 150, 243, 0.2); /* Blue */
+    }
+
+    .period-name {
+      font-weight: 600;
+      font-size: 0.95em;
+    }
+
+    .period-status {
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.85em;
+      font-weight: 600;
+      min-width: 60px;
+      text-align: center;
+    }
+
+    .status-good {
+      background: rgba(76, 175, 80, 0.2);
+      color: #4CAF50;
+    }
+
+    /* CHANGED TO BLUE */
+    .status-best {
+      background: rgba(33, 150, 243, 0.2); /* Blue */
+      color: #2196F3; /* Blue */
+    }
+
+    .status-fair {
+      background: rgba(33, 150, 243, 0.2); /* Blue */
+      color: #2196F3; /* Blue */
+    }
+
+    /* Quick Links Widget */
+    .quick-links-widget {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(15px);
+      border-radius: 20px;
+      padding: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      width: 100%;
+    }
+
+    .quick-links-title {
+      font-size: 1.1em;
+      font-weight: 600;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #2196F3; /* Blue */
+    }
+
+    .quick-links-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      width: 100%;
+    }
+
+    .quick-link {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 15px 5px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 10px;
+      text-decoration: none;
+      color: white;
+      transition: all 0.3s ease;
+      min-height: 80px;
+      text-align: center;
+    }
+
+    /* CHANGED TO BLUE */
+    .quick-link:hover {
+      background: rgba(33, 150, 243, 0.2); /* Blue */
+      transform: translateY(-3px);
+    }
+
+    .quick-link-icon {
+      font-size: 1.3em;
+      margin-bottom: 8px;
+      color: #2196F3; /* Blue */
+    }
+
+    .quick-link-label {
+      font-size: 0.85em;
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    /* RESPONSIVE DESIGN - Fixed alignment */
+    @media (max-width: 1200px) {
+      .hero-content {
+        gap: 30px;
       }
       
-      .hero-left .tagline {
-        font-size: 1.3em;
+      .hero-title {
+        font-size: 3em;
       }
       
-      .hero-left .intro {
-        font-size: 1.1em;
-        padding: 0 10px;
+      .hero-tagline {
+        font-size: 1.4em;
+      }
+      
+      .stat-number {
+        font-size: 1.8em;
       }
     }
 
-    /* ATTRACTIONS & ACTIVITIES */
+    @media (max-width: 1024px) {
+      .hero-content {
+        flex-direction: column;
+        gap: 40px;
+      }
+      
+      .hero-main {
+        padding-right: 0;
+        width: 100%;
+      }
+      
+      .hero-sidebar {
+        width: 100%;
+        min-width: 100%;
+        position: static;
+      }
+      
+      .hero-stats {
+        justify-content: center;
+      }
+      
+      .stat-item {
+        min-width: 120px;
+        padding: 10px 15px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero-container {
+        padding: 100px 5% 40px;
+      }
+      
+      .hero-title {
+        font-size: 2.5em;
+      }
+      
+      .hero-tagline {
+        font-size: 1.3em;
+      }
+      
+      .hero-description {
+        font-size: 1em;
+      }
+      
+      .hero-stats {
+        gap: 10px;
+      }
+      
+      .stat-item {
+        min-width: calc(50% - 10px);
+        padding: 10px;
+      }
+      
+      .stat-number {
+        font-size: 1.6em;
+      }
+      
+      .hero-actions {
+        flex-direction: column;
+      }
+      
+      .btn-primary, .btn-secondary {
+        width: 100%;
+        min-width: auto;
+      }
+      
+      .weather-details {
+        grid-template-columns: 1fr;
+      }
+      
+      .quick-links-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+      }
+      
+      .quick-link {
+        padding: 10px 5px;
+        min-height: 70px;
+      }
+      
+      .quick-link-label {
+        font-size: 0.8em;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-title {
+        font-size: 2em;
+      }
+      
+      .hero-tagline {
+        font-size: 1.1em;
+      }
+      
+      .hero-stats {
+        flex-direction: column;
+      }
+      
+      .stat-item {
+        width: 100%;
+        min-width: 100%;
+      }
+      
+      .quick-links-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* ATTRACTIONS & ACTIVITIES - BLUE HOVER */
     #attractions-activities {
       display: flex;
       justify-content: space-between;
@@ -346,13 +918,13 @@
       font-weight: 600;
     }
 
-    /* Hover effect for Activities & Transportation rows */
+    /* CHANGED TO BLUE */
     .glass-card table tr:hover {
-      background: rgba(255, 183, 3, 0.25);
+      background: rgba(33, 150, 243, 0.25); /* Blue */
       cursor: pointer;
       transform: scale(1.02);
       transition: all 0.3s ease;
-      box-shadow: 0 4px 12px rgba(255, 183, 3, 0.5);
+      box-shadow: 0 4px 12px rgba(33, 150, 243, 0.5); /* Blue */
     }
 
     @media (max-width:900px){
@@ -396,7 +968,6 @@
       border-radius: 20px;
     }
 
-    /* Always show attraction text */
     .slide-overlay {
       position: absolute;
       bottom: 0;
@@ -413,7 +984,7 @@
     .slide-overlay h3 {
       margin: 0 0 10px;
       font-size: 1.6em;
-      color: #ffb703;
+      color: #2196F3; /* Blue */
     }
 
     .slide-overlay p {
@@ -438,8 +1009,9 @@
       user-select: none;
     }
 
+    /* CHANGED TO BLUE */
     .controls span:hover {
-      background: rgba(255, 255, 255, 0.3);
+      background: rgba(33, 150, 243, 0.3); /* Blue */
     }
 
     @keyframes fade {
@@ -447,7 +1019,6 @@
       to { opacity: 1; }
     }
 
-    /* Mobile Carousel Adjustments */
     @media (max-width: 768px) {
       .slide img {
         height: 300px;
@@ -462,7 +1033,7 @@
       }
     }
 
-    /* CULTURE */
+    /* CULTURE - BLUE HOVER */
     .culture {
       padding: 50px 5%;
       color: #fff;
@@ -479,7 +1050,6 @@
     .culture .card {
       background: rgba(255, 255, 255, 0.15);
       backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
       border-radius: 12px;
       box-shadow: 0 8px 20px rgba(0,0,0,0.3);
       color: #fff;
@@ -509,7 +1079,7 @@
 
     .culture .card i {
       font-size: 2em;
-      color: #ffb703;
+      color: #2196F3; /* Blue */
       margin-bottom: 10px;
     }
 
@@ -523,7 +1093,6 @@
       box-shadow: 0 12px 30px rgba(0,0,0,0.4);
     }
 
-    /* Section Titles Hover Zoom Effect */
     .glass-card h2,
     .culture h2 {
       font-size: 1.9em;
@@ -534,14 +1103,14 @@
       cursor: pointer;
     }
 
+    /* CHANGED TO BLUE */
     .glass-card h2:hover,
     .culture h2:hover {
       transform: scale(1.1);
-      color: #ffb703;
+      color: #2196F3; /* Blue */
       text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.7);
     }
 
-    /* Mobile Culture Adjustments */
     @media (max-width: 768px) {
       .culture {
         padding: 30px 5%;
@@ -556,14 +1125,13 @@
       }
     }
 
-    /* CONTACT SECTION */
+    /* CONTACT SECTION - BLUE HOVER */
     #contact {
       padding: 70px 5%;
       color: #fff;
       text-align: center;
     }
 
-    /* Get in Touch header: white by default, gold on hover */
     #contact h2 {
       color: #fff;
       text-shadow: 2px 2px 10px rgba(0,0,0,0.7);
@@ -571,8 +1139,9 @@
       transition: transform 0.3s ease, color 0.3s ease, text-shadow 0.3s ease;
     }
 
+    /* CHANGED TO BLUE */
     #contact h2:hover {
-      color: #ffb703;
+      color: #2196F3; /* Blue */
       transform: scale(1.1);
       text-shadow: 2px 2px 10px rgba(0,0,0,0.7);
     }
@@ -621,7 +1190,6 @@
       box-shadow: 0 12px 25px rgba(0,0,0,0.6);
     }
 
-    /* Contact card titles: white by default, gold on hover */
     .contact-card h3 {
       font-size: 1.2em;
       margin: 15px 0 8px;
@@ -633,8 +1201,9 @@
       transition: color 0.3s ease;
     }
 
+    /* CHANGED TO BLUE */
     .contact-card h3:hover {
-      color: #ffb703;
+      color: #2196F3; /* Blue */
     }
 
     .contact-card p {
@@ -642,26 +1211,25 @@
       color: #eee;
     }
 
-    /* Send Email button: stays gold by default, slightly darker on hover */
     #contact a {
       display: inline-block;
       margin-top: 15px;
       padding: 12px 24px;
-      background: #ffb703;
-      color: #000;
+      background: #2196F3; /* Blue */
+      color: #fff;
       font-weight: bold;
       border-radius: 8px;
       text-decoration: none;
       transition: background 0.3s, color 0.3s, transform 0.3s;
     }
 
+    /* CHANGED TO BLUE */
     #contact a:hover {
-      background: #ff9500;
+      background: #1976D2; /* Darker Blue */
       color: #fff;
       transform: scale(1.05);
     }
 
-    /* Mobile Contact Adjustments */
     @media (max-width: 768px) {
       #contact {
         padding: 50px 5%;
@@ -676,11 +1244,25 @@
       }
     }
 
-    /* REVIEWS SECTION */
+    /* REVIEWS SECTION - BLUE HOVER */
     #reviews {
       padding: 70px 5%;
       text-align: center;
       color: #fff;
+    }
+
+    #reviews h2 {
+      color: #fff;
+      text-shadow: 2px 2px 10px rgba(0,0,0,0.7);
+      cursor: pointer;
+      transition: transform 0.3s ease, color 0.3s ease, text-shadow 0.3s ease;
+    }
+
+    /* CHANGED TO BLUE */
+    #reviews h2:hover {
+      color: #2196F3; /* Blue */
+      transform: scale(1.1);
+      text-shadow: 2px 2px 10px rgba(0,0,0,0.7);
     }
 
     .reviews-grid {
@@ -737,7 +1319,7 @@
       height: 60px;
       border-radius: 50%;
       margin-right: 15px;
-      border: 3px solid #ffb703;
+      border: 3px solid #2196F3; /* Blue */
       box-shadow: 0 0 10px rgba(0,0,0,0.5);
       object-fit: cover;
     }
@@ -749,11 +1331,10 @@
     }
 
     .stars i {
-      color: #ffb703;
+      color: #2196F3; /* Blue */
       margin-right: 2px;
     }
 
-    /* Mobile Reviews Adjustments */
     @media (max-width: 768px) {
       #reviews {
         padding: 50px 5%;
@@ -774,30 +1355,51 @@
       }
     }
 
-    /* FOOTER */
+    /* FOOTER - BLUE HOVER */
     footer {
-      background: rgba(0, 95, 115, 0.9);
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(8px);
       color: white;
+      padding: 15px 40px;
       text-align: center;
-      padding: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    footer:hover {
+      background: rgba(0, 0, 0, 0.8);
+      transition: background 0.3s ease;
     }
 
     footer .socials {
-      margin: 10px 0;
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      align-items: center;
     }
 
     footer .socials a {
-      margin: 0 10px;
       color: white;
       font-size: 1.5em;
       transition: 0.3s;
     }
 
+    /* CHANGED TO BLUE */
     footer .socials a:hover {
-      color: #ee6c4d;
+      color: #2196F3; /* Blue */
+      transform: scale(1.1);
     }
 
-    /* Contact & Reviews section headers hover like Top Attractions */
+    footer p {
+      margin: 0;
+      color: #ccc;
+      font-size: 0.9em;
+    }
+
     #contact h2,
     #reviews h2 {
       color: #fff;
@@ -805,51 +1407,1288 @@
       transition: transform 0.3s ease, color 0.3s ease, text-shadow 0.3s ease;
     }
 
+    /* CHANGED TO BLUE */
     #contact h2:hover,
     #reviews h2:hover {
       transform: scale(1.1);
-      color: #ffb703;
+      color: #2196F3; /* Blue */
       text-shadow: 2px 2px 10px rgba(0,0,0,0.7);
     }
+/* Add this to your existing CSS */
+
+/* Accommodation Filter Hover Effects */
+/* FIX FOR FILTER BUTTONS - FORCE HORIZONTAL LAYOUT */
+.accommodation-filter {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 10px !important;
+  margin-bottom: 40px !important;
+  width: 100% !important;
+}
+
+/* Force all filter buttons to stay in a row */
+.filter-btn {
+  flex: 0 0 auto !important;
+  min-width: auto !important;
+  width: auto !important;
+  display: inline-flex !important;
+  white-space: nowrap !important;
+}
+
+/* Remove any vertical layout styles */
+@media (max-width: 768px) {
+  .accommodation-filter {
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+  }
+  
+  .filter-btn {
+    padding: 8px 12px !important;
+    font-size: 0.85em !important;
+    min-width: 100px !important;
+  }
+}
+
+/* For small screens, keep horizontal but allow wrapping */
+@media (max-width: 576px) {
+  .accommodation-filter {
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+  }
+  
+  .filter-btn {
+    padding: 7px 10px !important;
+    font-size: 0.8em !important;
+    min-width: 80px !important;
+  }
+}
+
+/* Very small screens */
+@media (max-width: 480px) {
+  .accommodation-filter {
+    gap: 5px !important;
+  }
+  
+  .filter-btn {
+    padding: 6px 8px !important;
+    font-size: 0.75em !important;
+    min-width: 70px !important;
+  }
+}
+
+/* Extra small screens */
+@media (max-width: 375px) {
+  .accommodation-filter {
+    gap: 4px !important;
+  }
+  
+  .filter-btn {
+    padding: 5px 7px !important;
+    font-size: 0.7em !important;
+    min-width: 65px !important;
+  }
+}
+
+/* IMPORTANT: Remove any existing media queries that make it vertical */
+@media (max-width: 480px) {
+  .accommodation-filter[style*="flex-direction: column"],
+  .accommodation-filter[style*="flex-direction:column"] {
+    flex-direction: row !important;
+  }
+}
+
+.filter-btn {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  padding: 10px 25px;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.95em;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 120px;
+  position: relative;
+  overflow: hidden;
+}
+
+.filter-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.filter-btn:hover::before {
+  left: 100%;
+}
+
+.filter-btn.active {
+  background: rgba(33, 150, 243, 0.3);
+  border-color: #2196F3;
+  box-shadow: 0 0 15px rgba(33, 150, 243, 0.4);
+  transform: scale(1.05);
+}
+
+/* Blue hover effect for all filter buttons */
+.filter-btn:hover {
+  background: rgba(33, 150, 243, 0.25);
+  border-color: #2196F3;
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(33, 150, 243, 0.3);
+}
+
+/* Different hover colors for each filter button */
+.filter-btn[data-filter="all"]:hover {
+  background: rgba(33, 150, 243, 0.3);
+  border-color: #2196F3;
+  box-shadow: 0 5px 15px rgba(33, 150, 243, 0.4);
+}
+
+.filter-btn[data-filter="luxury"]:hover {
+  background: rgba(255, 215, 0, 0.2);
+  border-color: #FFD700;
+  box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+}
+
+.filter-btn[data-filter="midrange"]:hover {
+  background: rgba(33, 150, 243, 0.2);
+  border-color: #2196F3;
+  box-shadow: 0 5px 15px rgba(33, 150, 243, 0.3);
+}
+
+.filter-btn[data-filter="budget"]:hover {
+  background: rgba(76, 175, 80, 0.2);
+  border-color: #4CAF50;
+  box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+}
+
+.filter-btn[data-filter="dive"]:hover {
+  background: rgba(33, 150, 243, 0.2);
+  border-color: #2196F3;
+  box-shadow: 0 5px 15px rgba(33, 150, 243, 0.3);
+}
+
+/* Icon animation on hover */
+.filter-btn i {
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.filter-btn:hover i {
+  transform: scale(1.2);
+}
+
+.filter-btn[data-filter="all"]:hover i {
+  color: #2196F3;
+}
+
+.filter-btn[data-filter="luxury"]:hover i {
+  color: #FFD700;
+  transform: rotate(15deg) scale(1.2);
+}
+
+.filter-btn[data-filter="midrange"]:hover i {
+  color: #2196F3;
+}
+
+.filter-btn[data-filter="budget"]:hover i {
+  color: #4CAF50;
+}
+
+.filter-btn[data-filter="dive"]:hover i {
+  color: #2196F3;
+  animation: waterRipple 1s infinite;
+}
+
+@keyframes waterRipple {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+/* Responsive styles for filter buttons */
+@media (max-width: 768px) {
+  .accommodation-filter {
+    gap: 10px;
+  }
+  
+  .filter-btn {
+    padding: 8px 15px;
+    min-width: 100px;
+    font-size: 0.85em;
+  }
+  
+  .filter-btn i {
+    font-size: 0.9em;
+  }
+}
+
+@media (max-width: 480px) {
+  .accommodation-filter {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .filter-btn {
+    width: 200px;
+    min-width: 200px;
+  }
+}
+   
+/* Mobile Responsive Styles for Accommodation Cards */
+@media (max-width: 1200px) {
+  .accommodation-grid {
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)) !important;
+    gap: 30px !important;
+    max-width: 100% !important; /* Remove max-width constraint */
+  }
+}
+
+@media (max-width: 992px) {
+  .accommodation-grid {
+    grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)) !important;
+    gap: 25px !important;
+    max-width: 100% !important; /* Remove max-width constraint */
+  }
+}
+
+@media (max-width: 768px) {
+  #accommodation {
+    padding: 50px 5% !important;
+  }
+  
+  #accommodation h2 {
+    font-size: 2em !important;
+    margin-bottom: 30px !important;
+  }
+  
+  .accommodation-grid {
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)) !important;
+    gap: 25px !important;
+    max-width: 100% !important; /* Remove max-width constraint */
+  }
+  
+  .accommodation-card {
+    width: 100% !important;
+    max-width: 100% !important; /* Remove max-width constraint */
+    margin: 0 !important;
+  }
+  
+  .accommodation-img {
+    height: 220px !important;
+  }
+  
+  .accommodation-info {
+    padding: 20px !important;
+  }
+  
+  .amenities {
+    gap: 8px !important;
+    margin-bottom: 20px !important;
+  }
+  
+  .amenities span {
+    padding: 5px 10px !important;
+    font-size: 0.8em !important;
+  }
+  
+  .accommodation-tips {
+    padding: 25px 20px !important;
+    margin-top: 40px !important;
+    max-width: 100% !important; /* Remove max-width constraint */
+  }
+  
+  .accommodation-tips h3 {
+    font-size: 1.3em !important;
+    margin-bottom: 20px !important;
+  }
+  
+  .tip-item {
+    gap: 12px !important;
+  }
+  
+  .tip-item div:first-child {
+    width: 35px !important;
+    height: 35px !important;
+  }
+  
+  .tip-item h4 {
+    font-size: 0.95em !important;
+    margin-bottom: 5px !important;
+  }
+  
+  .tip-item p {
+    font-size: 0.9em !important;
+  }
+}
+
+@media (max-width: 576px) {
+  #accommodation h2 {
+    font-size: 1.8em !important;
+    margin-bottom: 25px !important;
+  }
+  
+  .accommodation-filter {
+    gap: 10px !important;
+    margin-bottom: 30px !important;
+  }
+  
+  .filter-btn {
+    padding: 8px 15px !important;
+    font-size: 0.85em !important;
+    min-width: 100px !important;
+  }
+  
+  .accommodation-grid {
+    grid-template-columns: 1fr !important; /* Single column on mobile */
+    gap: 20px !important;
+  }
+  
+  .accommodation-card {
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+  
+  .accommodation-img {
+    height: 200px !important;
+  }
+  
+  .price-tag {
+    font-size: 0.85em !important;
+    padding: 6px 12px !important;
+    top: 15px !important;
+    right: 15px !important;
+  }
+  
+  .rating {
+    font-size: 0.85em !important;
+    padding: 4px 8px !important;
+    top: 15px !important;
+    left: 15px !important;
+  }
+  
+  .accommodation-info h3 {
+    font-size: 1.1em !important;
+    margin-bottom: 8px !important;
+  }
+  
+  .accommodation-badge {
+    font-size: 0.45em !important;
+    padding: 2px 8px !important;
+  }
+  
+  .location {
+    font-size: 0.85em !important;
+    margin-bottom: 12px !important;
+  }
+  
+  .accommodation-info p {
+    font-size: 0.8em !important;
+    line-height: 1.4 !important;
+    margin-bottom: 15px !important;
+  }
+  
+  .amenities {
+    gap: 6px !important;
+    margin-bottom: 15px !important;
+  }
+  
+  .amenities span {
+    padding: 4px 8px !important;
+    font-size: 0.75em !important;
+    flex: 1 !important;
+    min-width: 0 !important; /* Allow flexibility */
+  }
+  
+  .accommodation-actions {
+    gap: 8px !important;
+  }
+  
+  .view-details-btn,
+  .book-now-btn {
+    padding: 10px !important;
+    font-size: 0.9em !important;
+  }
+  
+  .accommodation-tips {
+    padding: 20px 15px !important;
+    margin-top: 30px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  #accommodation {
+    padding: 40px 5% !important;
+  }
+  
+  .accommodation-filter {
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 8px !important;
+  }
+  
+  .filter-btn {
+    min-width: 70px !important;
+    padding: 6px 10px !important;
+    font-size: 0.75em !important;
+  }
+  
+  .accommodation-grid {
+    gap: 15px !important;
+  }
+  
+  .accommodation-img {
+    height: 180px !important;
+  }
+  
+  .accommodation-info {
+    padding: 15px !important;
+  }
+  
+  .amenities {
+    gap: 5px !important;
+  }
+  
+  .amenities span {
+    padding: 3px 6px !important;
+    font-size: 0.7em !important;
+  }
+  
+  .accommodation-actions {
+    flex-direction: column !important;
+    gap: 5px !important;
+  }
+}
+
+@media (max-width: 375px) {
+  #accommodation h2 {
+    font-size: 1.6em !important;
+  }
+  
+  .accommodation-img {
+    height: 160px !important;
+  }
+  
+  .accommodation-info h3 {
+    font-size: 1em !important;
+  }
+  
+  .amenities span {
+    font-size: 0.65em !important;
+    padding: 3px 5px !important;
+  }
+}
+
+/* Fix for very small screens */
+@media (max-width: 320px) {
+  .accommodation-card {
+    min-width: 0 !important;
+  }
+  
+  .amenities span {
+    font-size: 0.7em !important;
+    padding: 2px 4px !important;
+  }
+}
+
+/* MODAL STYLES */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(5px);
+  animation: fadeIn 0.3s ease;
+  overflow-y: auto;
+}
+
+/* MODAL STYLES - SMALLER AND MORE COMPACT */
+.modal-content {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 15px;
+  margin: 20px auto;
+  padding: 20px;
+  width: 85%;
+  max-width: 500px; /* Reduced from 900px */
+  max-height: 85vh;
+  overflow-y: auto;
+  color: white;
+  position: relative;
+  animation: slideDown 0.4s ease;
+}
+
+/* Resort Details - Compact layout */
+.resort-details {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Image Gallery - Smaller */
+.details-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 5px;
+}
+
+.main-image {
+  width: 100%;
+  height: 200px; /* Reduced from 300px */
+  border-radius: 10px;
+  object-fit: cover;
+  object-position: center;
+}
+
+.image-thumbnails {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 5px 0;
+}
+
+.thumbnail {
+  width: 60px; /* Smaller */
+  height: 60px;
+  border-radius: 6px;
+  object-fit: cover;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+  border: 1px solid transparent;
+}
+
+.thumbnail:hover,
+.thumbnail.active {
+  transform: scale(1.05);
+  border: 1px solid #2196F3;
+}
+
+/* Resort header */
+.resort-header {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 5px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.resort-header h2 {
+  color: #2196F3;
+  font-size: 1.4em; /* Smaller */
+  margin: 0;
+  line-height: 1.2;
+}
+
+.resort-meta {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.resort-meta span {
+  padding: 4px 10px; /* Smaller */
+  border-radius: 15px;
+  font-weight: 600;
+  font-size: 0.8em; /* Smaller */
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.resort-location {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85em; /* Smaller */
+  color: rgba(255, 255, 255, 0.9);
+  padding: 5px 0;
+}
+
+/* Two-column layout for content */
+.resort-content {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px; /* Reduced gap */
+  margin-top: 5px;
+}
+
+/* Left column - Main content */
+.resort-main {
+  display: flex;
+  flex-direction: column;
+  gap: 15px; /* Reduced gap */
+}
+
+.resort-description h3 {
+  color: #2196F3;
+  font-size: 1.1em; /* Smaller */
+  margin: 0 0 8px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.resort-description p {
+  line-height: 1.5;
+  font-size: 0.9em; /* Smaller */
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0;
+}
+
+.resort-amenities h3 {
+  color: #2196F3;
+  font-size: 1.1em; /* Smaller */
+  margin: 0 0 10px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.amenities-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px; /* Reduced gap */
+}
+
+.amenity-item {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 8px 10px; /* Smaller padding */
+  border-radius: 8px;
+  font-size: 0.8em; /* Smaller */
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Right column - Side info */
+.resort-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 15px; /* Reduced gap */
+}
+
+.resort-details-list h3 {
+  color: #2196F3;
+  font-size: 1.1em; /* Smaller */
+  margin: 0 0 10px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.resort-details-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.resort-details-list li {
+  padding: 8px 0; /* Smaller padding */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85em; /* Smaller */
+}
+
+.resort-details-list li:last-child {
+  border-bottom: none;
+}
+
+.resort-details-list li span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.resort-details-list li span:last-child {
+  font-weight: 600;
+  color: #64B5F6;
+  font-size: 0.9em;
+}
+
+/* Book button */
+.book-action {
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.book-from-details {
+  background: linear-gradient(135deg, #2196F3, #64B5F6);
+  color: white;
+  border: none;
+  padding: 12px 20px; /* Smaller padding */
+  border-radius: 8px;
+  font-size: 0.95em; /* Smaller */
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.book-from-details:hover {
+  background: linear-gradient(135deg, #1976D2, #42A5F5);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(33, 150, 243, 0.3);
+}
+
+/* Booking form - Smaller */
+.booking-form h2 {
+  color: #2196F3;
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 1.3em; /* Smaller */
+}
+
+.booking-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px; /* Reduced gap */
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px; /* Reduced gap */
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px; /* Reduced gap */
+}
+
+.form-group label {
+  font-weight: 600;
+  color: #2196F3;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9em; /* Smaller */
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 10px 12px; /* Smaller padding */
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.9em; /* Smaller */
+}
+
+.room-selection {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); /* Smaller */
+  gap: 12px; /* Reduced gap */
+  margin: 12px 0; /* Smaller margin */
+}
+
+.room-option {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  padding: 12px; /* Smaller padding */
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+  font-size: 0.9em; /* Smaller */
+}
+
+.room-option.selected {
+  border-color: #2196F3;
+  background: rgba(33, 150, 243, 0.1);
+}
+
+.room-price {
+  font-weight: 600;
+  color: #2196F3;
+  margin-top: 8px;
+  font-size: 0.95em;
+}
+
+.total-price {
+  background: rgba(33, 150, 243, 0.15);
+  padding: 12px; /* Smaller padding */
+  border-radius: 8px;
+  text-align: center;
+  margin: 15px 0; /* Smaller margin */
+  font-size: 1em; /* Smaller */
+  font-weight: 600;
+}
+
+.submit-booking {
+  background: #2196F3;
+  color: white;
+  border: none;
+  padding: 12px; /* Smaller padding */
+  border-radius: 8px;
+  font-size: 1em; /* Smaller */
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.submit-booking:hover {
+  background: #1976D2;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(33, 150, 243, 0.3);
+}
+
+/* Responsive Modal */
+@media (max-width: 768px) {
+  .modal-content {
+    padding: 15px;
+    margin: 15px auto;
+    width: 90%;
+  }
+  
+  .main-image {
+    height: 180px; /* Smaller on mobile */
+  }
+  
+  .resort-content {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  
+  .amenities-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  
+  .thumbnail {
+    width: 50px; /* Smaller on mobile */
+    height: 50px;
+  }
+  
+  .resort-header h2 {
+    font-size: 1.3em;
+  }
+}
+
+@media (max-width: 480px) {
+  .modal-content {
+    padding: 12px;
+    margin: 10px auto;
+  }
+  
+  .main-image {
+    height: 150px; /* Even smaller */
+  }
+  
+  .resort-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  
+  .thumbnail {
+    width: 45px;
+    height: 45px;
+  }
+}
+
+.thumbnail:hover,
+.thumbnail.active {
+  transform: scale(1.05);
+  border: 2px solid #2196F3;
+}
+
+.details-info h2 {
+  color: #2196F3;
+  margin-bottom: 20px;
+}
+
+.details-list {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0;
+}
+
+.details-list li {
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  justify-content: space-between;
+}
+
+.details-list li:last-child {
+  border-bottom: none;
+}
+
+/* Booking Form Styles */
+.booking-form {
+  display: grid;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-weight: 600;
+  color: #2196F3;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 12px 15px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.95em;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #2196F3;
+  box-shadow: 0 0 10px rgba(33, 150, 243, 0.3);
+}
+
+.date-group {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.room-selection {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.room-option {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  padding: 15px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+}
+
+.room-option.selected {
+  border-color: #2196F3;
+  background: rgba(33, 150, 243, 0.1);
+}
+
+.room-option:hover {
+  background: rgba(33, 150, 243, 0.1);
+}
+
+.room-price {
+  color: #2196F3;
+  font-weight: 600;
+  font-size: 1.1em;
+  margin-top: 10px;
+}
+
+.total-price {
+  background: rgba(33, 150, 243, 0.2);
+  padding: 15px;
+  border-radius: 10px;
+  text-align: center;
+  margin: 20px 0;
+  font-size: 1.2em;
+  font-weight: 600;
+}
+
+.submit-booking {
+  background: #2196F3;
+  color: white;
+  border: none;
+  padding: 15px;
+  border-radius: 10px;
+  font-size: 1.1em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.submit-booking:hover {
+  background: #1976D2;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(33, 150, 243, 0.3);
+}
+
+/* Responsive Modal */
+@media (max-width: 768px) {
+  .resort-details {
+    grid-template-columns: 1fr;
+  }
+  
+  .modal-content {
+    width: 95%;
+    padding: 20px;
+    margin: 10% auto;
+    max-height: 90vh;
+  }
+  
+  .date-group {
+    grid-template-columns: 1fr;
+  }
+  
+  .room-selection {
+    grid-template-columns: 1fr;
+  }
+  
+  .main-image {
+    height: 200px;
+  }
+}
+
+@media (max-width: 480px) {
+  .modal-content {
+    padding: 15px;
+    margin: 5% auto;
+  }
+  
+  .main-image {
+    height: 180px;
+  }
+  
+  .thumbnail {
+    width: 60px;
+    height: 60px;
+  }
+}
+
+/* Accommodation Card Button Styles */
+.view-details-btn, .book-now-btn {
+  background: rgba(33, 150, 243, 0.2);
+  color: white;
+  border: 2px solid #2196F3;
+  padding: 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: 1;
+}
+
+.book-now-btn {
+  background: #2196F3;
+  border: none;
+}
+
+.view-details-btn:hover {
+  background: rgba(33, 150, 243, 0.3);
+  transform: translateY(-2px);
+}
+
+.book-now-btn:hover {
+  background: #1976D2;
+  transform: translateY(-2px);
+}
   </style>
 </head>
 <body>
   <div class="overlay">
-    <!-- Particle Background -->
-    <div class="particles" id="particles-js"></div>
-    
     <!-- HEADER -->
     <header>
       <div class="logo">
         <img src="Mabini (BS).png" alt="Mabini Logo" />
         <span>Mabini Tourism</span>
       </div>
-      <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-navigation">
+      <button class="menu-toggle" aria-label="Toggle navigation">
         <i class="fas fa-bars"></i>
       </button>
-      <nav id="primary-navigation">
+      <nav>
         <ul>
           <li><a href="#home" class="nav-link">Home</a></li>
           <li><a href="#attractions-activities" class="nav-link">Attractions</a></li>
           <li><a href="#culture" class="nav-link">Culture & Food</a></li>
+          <li><a href="#accommodation" class="nav-link">Accommodation</a></li>
           <li><a href="#reviews" class="nav-link">Reviews</a></li>
           <li><a href="#contact" class="nav-link">Contact</a></li>
         </ul>
       </nav>
     </header>
 
-   <!-- HERO -->
-<section class="hero-split" id="home">
-  <div class="hero-left">
-    <h1>Mabini Batangas</h1>
-    <p class="tagline">"Nature's Calm, Adventure's Call — Mabini Has It All"</p>
-    <p class="intro">
-      Nestled between the mountains and the sea, Mabini, Batangas offers a rare balance of tranquility and adventure. 
-      From world-class diving spots to breathtaking landscapes, it is a destination that welcomes every traveler with warmth and wonder.
-    </p>
-    <a href="#attractions-activities" class="cta-btn">Plan your Visit</a>
-  </div>
-</section>
+    <!-- FIXED ALIGNMENT HERO SECTION -->
+    <section class="hero-container" id="home">
+      <!-- Background Elements -->
+      <div class="hero-bg-elements">
+        <div class="floating-shapes">
+          <div class="shape"></div>
+          <div class="shape"></div>
+          <div class="shape"></div>
+        </div>
+      </div>
+
+      <div class="hero-content">
+        <!-- Main Content -->
+        <div class="hero-main">
+          <div class="hero-title-wrapper">
+            
+            <h1 class="hero-title">Mabini Batangas</h1>
+            <p class="hero-tagline">Nature's Calm, Adventure's Call — Mabini Has It All</p>
+          </div>
+
+          <p class="hero-description">
+  <span style="margin-left: 2em; display: inline-block;">Nestled</span> between the mountains and the sea, Mabini, Batangas offers a rare balance of tranquility and adventure. From world-class diving spots to breathtaking landscapes, it is a destination that welcomes every traveler with warmth and wonder.
+</p>
+
+          <!-- Interactive Stats -->
+          <div class="hero-stats">
+            <div class="stat-item">
+              <span class="stat-number">50+</span>
+              <span class="stat-label">Diving Sites</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number">27°C</span>
+              <span class="stat-label">Avg. Temperature</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number">15</span>
+              <span class="stat-label">Islands to Explore</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number">365</span>
+              <span class="stat-label">Sunny Days/Year</span>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="hero-actions">
+            <a href="#attractions-activities" class="btn-primary">
+              <i class="fas fa-compass"></i>
+              Start Exploring
+            </a>
+          
+            <a href="#reviews" class="btn-secondary">
+              <i class="fas fa-star"></i>
+              See Reviews
+            </a>
+          </div>
+        </div>
+
+        <!-- Sidebar Widgets -->
+        <div class="hero-sidebar">
+          <!-- Weather Widget -->
+          <div class="weather-widget">
+            <div class="weather-header">
+              <div class="weather-title">
+                <i class="fas fa-sun"></i>
+                Current Weather
+              </div>
+              <div class="weather-location">
+                <i class="fas fa-map-marker-alt"></i>
+                Mabini, PH
+              </div>
+            </div>
+            
+            <div class="current-weather">
+              <div class="weather-icon">
+                <i class="fas fa-sun"></i>
+              </div>
+              <div class="weather-temp">28°C</div>
+              <div class="weather-condition">Sunny</div>
+              <div class="weather-feels">Feels like 30°C</div>
+            </div>
+
+            <div class="weather-details">
+              <div class="detail-item">
+                <i class="fas fa-wind detail-icon"></i>
+                <div>
+                  <div class="detail-label">Wind</div>
+                  <div class="detail-value">12 km/h</div>
+                </div>
+              </div>
+              <div class="detail-item">
+                <i class="fas fa-tint detail-icon"></i>
+                <div>
+                  <div class="detail-label">Humidity</div>
+                  <div class="detail-value">75%</div>
+                </div>
+              </div>
+              <div class="detail-item">
+                <i class="fas fa-eye detail-icon"></i>
+                <div>
+                  <div class="detail-label">Visibility</div>
+                  <div class="detail-value">10 km</div>
+                </div>
+              </div>
+              <div class="detail-item">
+                <i class="fas fa-water detail-icon"></i>
+                <div>
+                  <div class="detail-label">Sea Temp</div>
+                  <div class="detail-value">26°C</div>
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-top: 15px; text-align: center;">
+              <small style="color: rgba(255,255,255,0.6); font-size: 0.9em;">
+                <i class="fas fa-sync-alt"></i> Updated 5 mins ago
+              </small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- ATTRACTIONS & ACTIVITIES/TRANSPORT -->
     <section id="attractions-activities">
@@ -884,7 +2723,6 @@
           <span class="next">&#10095;</span>
         </div>
       </div>
-      
 
       <!-- Right: Activities & Transportation -->
       <div class="glass-card">
@@ -938,142 +2776,737 @@
         </table>
       </div>
     </section>
+
+    <!-- ACCOMMODATION GUIDE SECTION -->
+<section id="accommodation" style="padding: 70px 5%; color: #fff;">
+  <h2 style="text-align: center; font-size: 2.5em; margin-bottom: 50px; color: #fff; text-shadow: 2px 2px 10px rgba(0,0,0,0.7); transition: transform 0.3s ease, color 0.3s ease, text-shadow 0.3s ease; cursor: pointer;" 
+      onmouseover="this.style.transform='scale(1.1)'; this.style.color='#2196F3';" 
+      onmouseout="this.style.transform='scale(1)'; this.style.color='#fff';">
+    <i class="fas fa-hotel" style="margin-right: 15px;"></i>Where to Stay in Mabini
+  </h2>
+
+  <div class="accommodation-filter">
+    <button class="filter-btn active" data-filter="all">
+      <i class="fas fa-star"></i> All
+    </button>
+    <button class="filter-btn" data-filter="luxury">
+      <i class="fas fa-crown"></i> Luxury
+    </button>
+    <button class="filter-btn" data-filter="midrange">
+      <i class="fas fa-home"></i> Mid-Range
+    </button>
+    <button class="filter-btn" data-filter="budget">
+      <i class="fas fa-wallet"></i> Budget
+    </button>
+    <button class="filter-btn" data-filter="dive">
+      <i class="fas fa-water"></i> Dive Resorts
+    </button>
+  </div>
+
+  <!-- Accommodation Grid -->
+  <div class="accommodation-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 30px; max-width: 1400px; margin: 0 auto;">
+    
+    <!-- La Chevrerie Resort -->
+    <div class="accommodation-card luxury dive" 
+         style="background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); border-radius: 20px; overflow: hidden; opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.3s ease; border: 1px solid rgba(255, 255, 255, 0.2);">
+      <div class="accommodation-img" style="position: relative; height: 250px; overflow: hidden;">
+        <img src="le vierve.avif" alt="La Chevrerie Resort & Spa" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;">
+        <div class="price-tag" style="position: absolute; top: 20px; right: 20px; background: rgba(33, 150, 243, 0.9); color: white; padding: 8px 15px; border-radius: 20px; font-weight: 600; font-size: 0.9em;">
+          From ₱11,000/night
+        </div>
+        <div class="rating" style="position: absolute; top: 20px; left: 20px; background: rgba(0,0,0,0.7); color: #FFD700; padding: 5px 10px; border-radius: 20px; font-weight: 600;">
+          <i class="fas fa-star"></i> 4.8
+        </div>
+      </div>
+      
+      <div class="accommodation-info" style="padding: 25px;">
+        <h3 style="margin: 0 0 10px; font-size: 1.2em; color: #fff; display: flex; align-items: center; gap: 10px;">
+          La Chevrerie Resort
+          <span class="accommodation-badge" style="background: rgba(255, 215, 0, 0.2); color: #FFD700; padding: 3px 10px; border-radius: 15px; font-size: 0.5em; font-weight: 600;">
+            <i class="fas fa-crown"></i> Luxury
+          </span>
+        </h3>
+        
+        <div class="location" style="display: flex; align-items: center; gap: 8px; color: rgba(255,255,255,0.8); margin-bottom: 15px; font-size: 0.9em;">
+          <i class="fas fa-map-marker-alt" style="color: #2196F3;"></i>
+          <span>Barangay Ligaya, Anilao, Mabini, Batangas</span>
+        </div>
+        
+        <p style="color: rgba(255,255,255,0.9); line-height: 1.5; margin-bottom: 20px; font-size: 0.85em;">
+          Premier luxury dive resort with private beach access, infinity pool, and a PADI 5-Star Dive Center. Perfect for relaxation and adventure.
+        </p>
+        
+        <div class="amenities" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 25px;">
+          <span style="background: rgba(255,255,255,0.1); padding: 6px 12px; border-radius: 15px; font-size: 0.85em; display: flex; align-items: center; gap: 5px;">
+            <i class="fas fa-wifi" style="color: #2196F3;"></i> WiFi
+          </span>
+          <span style="background: rgba(255,255,255,0.1); padding: 6px 12px; border-radius: 15px; font-size: 0.85em; display: flex; align-items: center; gap: 5px;">
+            <i class="fas fa-swimming-pool" style="color: #2196F3;"></i> Pool
+          </span>
+          <span style="background: rgba(255,255,255,0.1); padding: 6px 12px; border-radius: 15px; font-size: 0.85em; display: flex; align-items: center; gap: 5px;">
+            <i class="fas fa-utensils" style="color: #2196F3;"></i> Restaurant
+          </span>
+          <span style="background: rgba(255,255,255,0.1); padding: 6px 12px; border-radius: 15px; font-size: 0.85em; display: flex; align-items: center; gap: 5px;">
+            <i class="fas fa-water" style="color: #2196F3;"></i> Dive Center
+          </span>
+          <span style="background: rgba(255,255,255,0.1); padding: 6px 12px; border-radius: 15px; font-size: 0.85em; display: flex; align-items: center; gap: 5px;">
+            <i class="fas fa-spa" style="color: #2196F3;"></i> Spa
+          </span>
+        </div>
+        
+        <div class="accommodation-actions" style="display: flex; gap: 10px;">
+          <button class="view-details-btn" data-resort="la-chevrerie">
+            <i class="fas fa-info-circle"></i> Details
+          </button>
+          <button class="book-now-btn" data-resort="la-chevrerie">
+            <i class="fas fa-calendar-check"></i> Book Now
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Vivere Azure Resort -->
+    <div class="accommodation-card luxury dive" 
+         style="background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); border-radius: 20px; overflow: hidden; opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.3s ease; border: 1px solid rgba(255, 255, 255, 0.2);">
+      <div class="accommodation-img" style="position: relative; height: 250px; overflow: hidden;">
+        <img src="vivere azure.avif" alt="Vivere Azure Resort" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;">
+        <div class="price-tag" style="position: absolute; top: 20px; right: 20px; background: rgba(33, 150, 243, 0.9); color: white; padding: 8px 15px; border-radius: 20px; font-weight: 600; font-size: 0.9em;">
+          From ₱20,000/night
+        </div>
+        <div class="rating" style="position: absolute; top: 20px; left: 20px; background: rgba(0,0,0,0.7); color: #FFD700; padding: 5px 10px; border-radius: 20px; font-weight: 600;">
+          <i class="fas fa-star"></i> 4.8
+        </div>
+      </div>
+      
+      <div class="accommodation-info" style="padding: 25px;">
+        <h3 style="margin: 0 0 10px; font-size: 1.2em; color: #fff; display: flex; align-items: center; gap: 10px;">
+          Vivere Azure Resort
+          <span class="accommodation-badge" style="background: rgba(255, 215, 0, 0.2); color: #FFD700; padding: 3px 10px; border-radius: 15px; font-size: 0.5em; font-weight: 600;">
+            <i class="fas fa-crown"></i> Luxury
+          </span>
+        </h3>
+        
+        <div class="location" style="display: flex; align-items: center; gap: 8px; color: rgba(255,255,255,0.8); margin-bottom: 15px; font-size: 0.9em;">
+          <i class="fas fa-map-marker-alt" style="color: #2196F3;"></i>
+          <span>Barangay Aguada, San Teodoro, Mabini, Batangas</span>
+        </div>
+        
+        <p style="color: rgba(255,255,255,0.9); line-height: 1.5; margin-bottom: 20px; font-size: 0.85em;">
+          Boutique luxury seaside resort with stunning ocean views, cliffside pool, and serene private setting. Perfect for couples, intimate getaways, and relaxation close to nature.
+        </p>
+        
+        <div class="amenities" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 25px;">
+          <span style="background: rgba(255,255,255,0.1); padding: 6px 12px; border-radius: 15px; font-size: 0.85em; display: flex; align-items: center; gap: 5px;">
+            <i class="fas fa-wifi" style="color: #2196F3;"></i> WiFi
+          </span>
+          <span style="background: rgba(255,255,255,0.1); padding: 6px 12px; border-radius: 15px; font-size: 0.85em; display: flex; align-items: center; gap: 5px;">
+            <i class="fas fa-spa" style="color: #2196F3;"></i> Lounge Access
+          </span>
+          <span style="background: rgba(255,255,255,0.1); padding: 6px 12px; border-radius: 15px; font-size: 0.85em; display: flex; align-items: center; gap: 5px;">
+            <i class="fas fa-swimming-pool" style="color: #2196F3;"></i> Pool
+          </span>
+          <span style="background: rgba(255,255,255,0.1); padding: 6px 12px; border-radius: 15px; font-size: 0.85em; display: flex; align-items: center; gap: 5px;">
+            <i class="fas fa-utensils" style="color: #2196F3;"></i> Restaurant
+          </span>
+          <span style="background: rgba(255,255,255,0.1); padding: 6px 12px; border-radius: 15px; font-size: 0.85em; display: flex; align-items: center; gap: 5px;">
+            <i class="fas fa-water" style="color: #2196F3;"></i> Beach Access
+          </span>
+        </div>
+        
+        <div class="accommodation-actions" style="display: flex; gap: 10px;">
+          <button class="view-details-btn" data-resort="vivere-azure">
+            <i class="fas fa-info-circle"></i> Details
+          </button>
+          <button class="book-now-btn" data-resort="vivere-azure">
+            <i class="fas fa-calendar-check"></i> Book Now
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Solitude Acacia Resort -->
+    <div class="accommodation-card luxury dive" 
+         style="background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); border-radius: 20px; overflow: hidden; opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.3s ease; border: 1px solid rgba(255, 255, 255, 0.2);">
+      <div class="accommodation-img" style="position: relative; height: 250px; overflow: hidden;">
+        <img src="solitude-acacia-resort.jpg" alt="Solitude Acacia Resort" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;">
+        <div class="price-tag" style="position: absolute; top: 20px; right: 20px; background: rgba(33, 150, 243, 0.9); color: white; padding: 8px 15px; border-radius: 20px; font-weight: 600; font-size: 0.9em;">
+          From ₱12,380/night
+        </div>
+        <div class="rating" style="position: absolute; top: 20px; left: 20px; background: rgba(0,0,0,0.7); color: #FFD700; padding: 5px 10px; border-radius: 20px; font-weight: 600;">
+          <i class="fas fa-star"></i> 4.8
+        </div>
+      </div>
+      
+      <div class="accommodation-info" style="padding: 25px;">
+        <h3 style="margin: 0 0 10px; font-size: 1.2em; color: #fff; display: flex; align-items: center; gap: 10px;">
+          Solitude Acacia Resort
+          <span class="accommodation-badge" style="background: rgba(255, 215, 0, 0.2); color: #FFD700; padding: 3px 10px; border-radius: 15px; font-size: 0.5em; font-weight: 600;">
+            <i class="fas fa-crown"></i> Luxury
+          </span>
+        </h3>
+        
+        <div class="location" style="display: flex; align-items: center; gap: 8px; color: rgba(255,255,255,0.8); margin-bottom: 15px; font-size: 0.9em;">
+          <i class="fas fa-map-marker-alt" style="color: #2196F3;"></i>
+          <span>Brgy Ligaya, Mabini, Batangas</span>
+        </div>
+        
+        <p style="color: rgba(255,255,255,0.9); line-height: 1.5; margin-bottom: 20px; font-size: 0.85em;">
+          Offers a peaceful escape surrounded by lush greenery, serene landscapes, and cozy accommodations, perfect for relaxation and reconnecting with nature.
+        </p>
+        
+        <div class="amenities" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 25px;">
+          <span style="background: rgba(255,255,255,0.1); padding: 6px 12px; border-radius: 15px; font-size: 0.85em; display: flex; align-items: center; gap: 5px;">
+            <i class="fas fa-wifi" style="color: #2196F3;"></i> WiFi
+          </span>
+          <span style="background: rgba(255,255,255,0.1); padding: 6px 12px; border-radius: 15px; font-size: 0.85em; display: flex; align-items: center; gap: 5px;">
+            <i class="fas fa-swimming-pool" style="color: #2196F3;"></i> Pool
+          </span>
+          <span style="background: rgba(255,255,255,0.1); padding: 6px 12px; border-radius: 15px; font-size: 0.85em; display: flex; align-items: center; gap: 5px;">
+            <i class="fas fa-utensils" style="color: #2196F3;"></i> Dining
+          </span>
+          <span style="background: rgba(255,255,255,0.1); padding: 6px 12px; border-radius: 15px; font-size: 0.85em; display: flex; align-items: center; gap: 5px;">
+            <i class="fas fa-spa" style="color: #2196F3;"></i> Wellness
+          </span>
+        </div>
+        
+        <div class="accommodation-actions" style="display: flex; gap: 10px;">
+          <button class="view-details-btn" data-resort="solitude-acacia">
+            <i class="fas fa-info-circle"></i> Details
+          </button>
+          <button class="book-now-btn" data-resort="solitude-acacia">
+            <i class="fas fa-calendar-check"></i> Book Now
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- The Philip Ann Resort -->
+    <div class="accommodation-card midrange dive" 
+         style="background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); border-radius: 20px; overflow: hidden; opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.3s ease; border: 1px solid rgba(255, 255, 255, 0.2);">
+      <div class="accommodation-img" style="position: relative; height: 250px; overflow: hidden;">
+        <img src="philip ann.webp" alt="The Philip Ann Resort" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;">
+        <div class="price-tag" style="position: absolute; top: 20px; right: 20px; background: rgba(33, 150, 243, 0.9); color: white; padding: 8px 15px; border-radius: 20px; font-weight: 600; font-size: 0.9em;">
+          From ₱5,000/night
+        </div>
+        <div class="rating" style="position: absolute; top: 20px; left: 20px; background: rgba(0,0,0,0.7); color: #FFD700; padding: 5px 10px; border-radius: 20px; font-weight: 600;">
+          <i class="fas fa-star"></i> 4.5
+        </div>
+      </div>
+      
+      <div class="accommodation-info" style="padding: 25px;">
+        <h3 style="margin: 0 0 10px; font-size: 1.2em; color: #fff; display: flex; align-items: center; gap: 10px;">
+          The Philip Ann Resort
+          <span class="accommodation-badge" style="background: rgba(33, 150, 243, 0.2); color: #2196F3; padding: 3px 10px; border-radius: 15px; font-size: 0.5em; font-weight: 600;">
+            <i class="fas fa-home"></i> Mid-Range
+          </span>
+        </h3>
+        
+        <div class="location" style="display: flex; align-items: center; gap: 8px; color: rgba(255,255,255,0.8); margin-bottom: 15px; font-size: 0.9em;">
+          <i class="fas fa-map-marker-alt" style="color: #2196F3;"></i>
+          <span>Anilao Mabini, Mabini</span>
+        </div>
+        
+        <p style="color: rgba(255,255,255,0.9); line-height: 1.5; margin-bottom: 20px; font-size: 0.85em;">
+          Offers cozy beachfront rooms, a pool, and relaxing spa facilities. Guests can enjoy diving, snorkeling, and other water activities while taking in stunning sunset views.
+        </p>
+        
+        <div class="amenities" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 25px;">
+          <span style="background: rgba(255,255,255,0.1); padding: 6px 12px; border-radius: 15px; font-size: 0.85em; display: flex; align-items: center; gap: 5px;">
+            <i class="fas fa-wifi" style="color: #2196F3;"></i> WiFi
+          </span>
+          <span style="background: rgba(255,255,255,0.1); padding: 6px 12px; border-radius: 15px; font-size: 0.85em; display: flex; align-items: center; gap: 5px;">
+            <i class="fas fa-water" style="color: #2196F3;"></i> Dive Packages
+          </span>
+          <span style="background: rgba(255,255,255,0.1); padding: 6px 12px; border-radius: 15px; font-size: 0.85em; display: flex; align-items: center; gap: 5px;">
+            <i class="fas fa-car" style="color: #2196F3;"></i> Parking
+          </span>
+        </div>
+        
+        <div class="accommodation-actions" style="display: flex; gap: 10px;">
+          <button class="view-details-btn" data-resort="philip-ann">
+            <i class="fas fa-info-circle"></i> Details
+          </button>
+          <button class="book-now-btn" data-resort="philip-ann">
+            <i class="fas fa-calendar-check"></i> Book Now
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Camp Netanya Resort -->
+    <div class="accommodation-card midrange dive" 
+         style="background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); border-radius: 20px; overflow: hidden; opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.3s ease; border: 1px solid rgba(255, 255, 255, 0.2);">
+      <div class="accommodation-img" style="position: relative; height: 250px; overflow: hidden;">
+        <img src="camp-netanya.jpg" alt="Camp Netanya Resort" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;">
+        <div class="price-tag" style="position: absolute; top: 20px; right: 20px; background: rgba(33, 150, 243, 0.9); color: white; padding: 8px 15px; border-radius: 20px; font-weight: 600; font-size: 0.9em;">
+          From ₱8,500/night
+        </div>
+        <div class="rating" style="position: absolute; top: 20px; left: 20px; background: rgba(0,0,0,0.7); color: #FFD700; padding: 5px 10px; border-radius: 20px; font-weight: 600;">
+          <i class="fas fa-star"></i> 4.5
+        </div>
+      </div>
+      
+      <div class="accommodation-info" style="padding: 25px;">
+        <h3 style="margin: 0 0 10px; font-size: 1.2em; color: #fff; display: flex; align-items: center; gap: 10px;">
+          Camp Netanya Resort
+          <span class="accommodation-badge" style="background: rgba(33, 150, 243, 0.2); color: #2196F3; padding: 3px 10px; border-radius: 15px; font-size: 0.5em; font-weight: 600;">
+            <i class="fas fa-home"></i> Mid-Range
+          </span>
+        </h3>
+        
+        <div class="location" style="display: flex; align-items: center; gap: 8px; color: rgba(255,255,255,0.8); margin-bottom: 15px; font-size: 0.9em;">
+          <i class="fas fa-map-marker-alt" style="color: #2196F3;"></i>
+          <span>Brgy. Ligaya, Mabini</span>
+        </div>
+        
+        <p style="color: rgba(255,255,255,0.9); line-height: 1.5; margin-bottom: 20px; font-size: 0.85em;">
+          A seaside getaway with Greek-inspired architecture, stunning sea views, and relaxing infinity pools.
+        </p>
+        
+        <div class="amenities" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 25px;">
+          <span style="background: rgba(255,255,255,0.1); padding: 6px 12px; border-radius: 15px; font-size: 0.85em; display: flex; align-items: center; gap: 5px;">
+            <i class="fas fa-wifi" style="color: #2196F3;"></i> WiFi
+          </span>
+          <span style="background: rgba(255,255,255,0.1); padding: 6px 12px; border-radius: 15px; font-size: 0.85em; display: flex; align-items: center; gap: 5px;">
+            <i class="fas fa-umbrella-beach" style="color: #2196F3;"></i> Beachfront
+          </span>
+          <span style="background: rgba(255,255,255,0.1); padding: 6px 12px; border-radius: 15px; font-size: 0.85em; display: flex; align-items: center; gap: 5px;">
+            <i class="fas fa-water" style="color: #2196F3;"></i> Dive Packages
+          </span>
+          <span style="background: rgba(255,255,255,0.1); padding: 6px 12px; border-radius: 15px; font-size: 0.85em; display: flex; align-items: center; gap: 5px;">
+            <i class="fas fa-car" style="color: #2196F3;"></i> Parking
+          </span>
+        </div>
+        
+        <div class="accommodation-actions" style="display: flex; gap: 10px;">
+          <button class="view-details-btn" data-resort="camp-netanya">
+            <i class="fas fa-info-circle"></i> Details
+          </button>
+          <button class="book-now-btn" data-resort="camp-netanya">
+            <i class="fas fa-calendar-check"></i> Book Now
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lilom Resort Anilao -->
+    <div class="accommodation-card midrange dive" 
+         style="background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); border-radius: 20px; overflow: hidden; opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.3s ease; border: 1px solid rgba(255, 255, 255, 0.2);">
+      <div class="accommodation-img" style="position: relative; height: 250px; overflow: hidden;">
+        <img src="lilom-resort.jpg" alt="Lilom Resort Anilao" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;">
+        <div class="price-tag" style="position: absolute; top: 20px; right: 20px; background: rgba(33, 150, 243, 0.9); color: white; padding: 8px 15px; border-radius: 20px; font-weight: 600; font-size: 0.9em;">
+          From ₱7,000/night
+        </div>
+        <div class="rating" style="position: absolute; top: 20px; left: 20px; background: rgba(0,0,0,0.7); color: #FFD700; padding: 5px 10px; border-radius: 20px; font-weight: 600;">
+          <i class="fas fa-star"></i> 4.5
+        </div>
+      </div>
+      
+      <div class="accommodation-info" style="padding: 25px;">
+        <h3 style="margin: 0 0 10px; font-size: 1.2em; color: #fff; display: flex; align-items: center; gap: 10px;">
+          Lilom Resort Anilao
+          <span class="accommodation-badge" style="background: rgba(33, 150, 243, 0.2); color: #2196F3; padding: 3px 10px; border-radius: 15px; font-size: 0.5em; font-weight: 600;">
+            <i class="fas fa-home"></i> Mid-Range
+          </span>
+        </h3>
+        
+        <div class="location" style="display: flex; align-items: center; gap: 8px; color: rgba(255,255,255,0.8); margin-bottom: 15px; font-size: 0.9em;">
+          <i class="fas fa-map-marker-alt" style="color: #2196F3;"></i>
+          <span>Anilao, Mabini, Batangas</span>
+        </div>
+        
+        <p style="color: rgba(255,255,255,0.9); line-height: 1.5; margin-bottom: 20px; font-size: 0.85em;">
+          Is a peaceful beachside retreat in Anilao with comfortable cottages and a calm, relaxing vibe. It's a great spot for swimming, snorkeling, and enjoying quiet sunsets by the sea.
+        </p>
+        
+        <div class="amenities" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 25px;">
+          <span style="background: rgba(255,255,255,0.1); padding: 6px 12px; border-radius: 15px; font-size: 0.85em; display: flex; align-items: center; gap: 5px;">
+            <i class="fas fa-wifi" style="color: #2196F3;"></i> WiFi
+          </span>
+          <span style="background: rgba(255,255,255,0.1); padding: 6px 12px; border-radius: 15px; font-size: 0.85em; display: flex; align-items: center; gap: 5px;">
+            <i class="fas fa-umbrella-beach" style="color: #2196F3;"></i> Beachfront
+          </span>
+          <span style="background: rgba(255,255,255,0.1); padding: 6px 12px; border-radius: 15px; font-size: 0.85em; display: flex; align-items: center; gap: 5px;">
+            <i class="fas fa-car" style="color: #2196F3;"></i> Parking
+          </span>
+        </div>
+        
+        <div class="accommodation-actions" style="display: flex; gap: 10px;">
+          <button class="view-details-btn" data-resort="lilom-resort">
+            <i class="fas fa-info-circle"></i> Details
+          </button>
+          <button class="book-now-btn" data-resort="lilom-resort">
+            <i class="fas fa-calendar-check"></i> Book Now
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sea Spring Resort -->
+    <div class="accommodation-card budget" 
+         style="background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); border-radius: 20px; overflow: hidden; opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.3s ease; border: 1px solid rgba(255, 255, 255, 0.2);">
+      <div class="accommodation-img" style="position: relative; height: 250px; overflow: hidden;">
+        <img src="sea spring resort.jpg" alt="Sea Spring Resort" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;">
+        <div class="price-tag" style="position: absolute; top: 20px; right: 20px; background: rgba(33, 150, 243, 0.9); color: white; padding: 8px 15px; border-radius: 20px; font-weight: 600; font-size: 0.9em;">
+          From ₱3,000/night
+        </div>
+        <div class="rating" style="position: absolute; top: 20px; left: 20px; background: rgba(0,0,0,0.7); color: #FFD700; padding: 5px 10px; border-radius: 20px; font-weight: 600;">
+          <i class="fas fa-star"></i> 4.2
+        </div>
+      </div>
+      
+      <div class="accommodation-info" style="padding: 25px;">
+        <h3 style="margin: 0 0 10px; font-size: 1.2em; color: #fff; display: flex; align-items: center; gap: 10px;">
+          Sea Spring Resort
+          <span class="accommodation-badge" style="background: rgba(76, 175, 80, 0.2); color: #4CAF50; padding: 3px 10px; border-radius: 15px; font-size: 0.5em; font-weight: 600;">
+            <i class="fas fa-wallet"></i> Budget
+          </span>
+        </h3>
+        
+        <div class="location" style="display: flex; align-items: center; gap: 8px; color: rgba(255,255,255,0.8); margin-bottom: 15px; font-size: 0.9em;">
+          <i class="fas fa-map-marker-alt" style="color: #2196F3;"></i>
+          <span>Brgy, Mainit, Mabini, Batangas</span>
+        </div>
+        
+        <p style="color: rgba(255,255,255,0.9); line-height: 1.5; margin-bottom: 20px; font-size: 0.85em;">
+          Family-friendly with pools, waterslides, and natural hot springs.
+        </p>
+        
+        <div class="amenities" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 25px;">
+          <span style="background: rgba(255,255,255,0.1); padding: 6px 12px; border-radius: 15px; font-size: 0.85em; display: flex; align-items: center; gap: 5px;">
+            <i class="fas fa-fan" style="color: #2196F3;"></i> Aircon
+          </span>
+          <span style="background: rgba(255,255,255,0.1); padding: 6px 12px; border-radius: 15px; font-size: 0.85em; display: flex; align-items: center; gap: 5px;">
+            <i class="fas fa-shower" style="color: #2196F3;"></i> Hot Shower
+          </span>
+          <span style="background: rgba(255,255,255,0.1); padding: 6px 12px; border-radius: 15px; font-size: 0.85em; display: flex; align-items: center; gap: 5px;">
+            <i class="fas fa-umbrella-beach" style="color: #2196F3;"></i> Beach Access
+          </span>
+          <span style="background: rgba(255,255,255,0.1); padding: 6px 12px; border-radius: 15px; font-size: 0.85em; display: flex; align-items: center; gap: 5px;">
+            <i class="fas fa-utensils" style="color: #2196F3;"></i> Meals Included
+          </span>
+        </div>
+        
+        <div class="accommodation-actions" style="display: flex; gap: 10px;">
+          <button class="view-details-btn" data-resort="sea-spring">
+            <i class="fas fa-info-circle"></i> Details
+          </button>
+          <button class="book-now-btn" data-resort="sea-spring">
+            <i class="fas fa-calendar-check"></i> Book Now
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Paradiso Rito -->
+    <div class="accommodation-card budget" 
+         style="background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); border-radius: 20px; overflow: hidden; opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.3s ease; border: 1px solid rgba(255, 255, 255, 0.2);">
+      <div class="accommodation-img" style="position: relative; height: 250px; overflow: hidden;">
+        <img src="paradiso rito.jpg" alt="Paradiso Rito" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;">
+        <div class="price-tag" style="position: absolute; top: 20px; right: 20px; background: rgba(33, 150, 243, 0.9); color: white; padding: 8px 15px; border-radius: 20px; font-weight: 600; font-size: 0.9em;">
+          From ₱2,500/night
+        </div>
+        <div class="rating" style="position: absolute; top: 20px; left: 20px; background: rgba(0,0,0,0.7); color: #FFD700; padding: 5px 10px; border-radius: 20px; font-weight: 600;">
+          <i class="fas fa-star"></i> 4.2
+        </div>
+      </div>
+      
+      <div class="accommodation-info" style="padding: 25px;">
+        <h3 style="margin: 0 0 10px; font-size: 1.2em; color: #fff; display: flex; align-items: center; gap: 10px;">
+          Paradiso Rito
+          <span class="accommodation-badge" style="background: rgba(76, 175, 80, 0.2); color: #4CAF50; padding: 3px 10px; border-radius: 15px; font-size: 0.5em; font-weight: 600;">
+            <i class="fas fa-wallet"></i> Budget
+          </span>
+        </h3>
+        
+        <div class="location" style="display: flex; align-items: center; gap: 8px; color: rgba(255,255,255,0.8); margin-bottom: 15px; font-size: 0.9em;">
+          <i class="fas fa-map-marker-alt" style="color: #2196F3;"></i>
+          <span>Mabini, Batangas</span>
+        </div>
+        
+        <p style="color: rgba(255,255,255,0.9); line-height: 1.5; margin-bottom: 20px; font-size: 0.85em;">
+          Is a relaxing beach resort in Mabini, Batangas with comfortable rooms and a peaceful seaside setting.
+        </p>
+        
+        <div class="amenities" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 25px;">
+          <span style="background: rgba(255,255,255,0.1); padding: 6px 12px; border-radius: 15px; font-size: 0.85em; display: flex; align-items: center; gap: 5px;">
+            <i class="fas fa-fan" style="color: #2196F3;"></i> Aircon
+          </span>
+          <span style="background: rgba(255,255,255,0.1); padding: 6px 12px; border-radius: 15px; font-size: 0.85em; display: flex; align-items: center; gap: 5px;">
+            <i class="fas fa-shower" style="color: #2196F3;"></i> Hot Shower
+          </span>
+          <span style="background: rgba(255,255,255,0.1); padding: 6px 12px; border-radius: 15px; font-size: 0.85em; display: flex; align-items: center; gap: 5px;">
+            <i class="fas fa-wifi" style="color: #2196F3;"></i> WiFi
+          </span>
+          <span style="background: rgba(255,255,255,0.1); padding: 6px 12px; border-radius: 15px; font-size: 0.85em; display: flex; align-items: center; gap: 5px;">
+            <i class="fas fa-umbrella-beach" style="color: #2196F3;"></i> Beach Access
+          </span>
+          <span style="background: rgba(255,255,255,0.1); padding: 6px 12px; border-radius: 15px; font-size: 0.85em; display: flex; align-items: center; gap: 5px;">
+            <i class="fas fa-utensils" style="color: #2196F3;"></i> Meals Included
+          </span>
+        </div>
+        
+        <div class="accommodation-actions" style="display: flex; gap: 10px;">
+          <button class="view-details-btn" data-resort="paradiso-rito">
+            <i class="fas fa-info-circle"></i> Details
+          </button>
+          <button class="book-now-btn" data-resort="paradiso-rito">
+            <i class="fas fa-calendar-check"></i> Book Now
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Porto Novo Anilao -->
+    <div class="accommodation-card budget" 
+         style="background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); border-radius: 20px; overflow: hidden; opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.3s ease; border: 1px solid rgba(255, 255, 255, 0.2);">
+      <div class="accommodation-img" style="position: relative; height: 250px; overflow: hidden;">
+        <img src="porto novo.jpg" alt="Porto Novo Anilao" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;">
+        <div class="price-tag" style="position: absolute; top: 20px; right: 20px; background: rgba(33, 150, 243, 0.9); color: white; padding: 8px 15px; border-radius: 20px; font-weight: 600; font-size: 0.9em;">
+          From ₱3,500/night
+        </div>
+        <div class="rating" style="position: absolute; top: 20px; left: 20px; background: rgba(0,0,0,0.7); color: #FFD700; padding: 5px 10px; border-radius: 20px; font-weight: 600;">
+          <i class="fas fa-star"></i> 4.2
+        </div>
+      </div>
+      
+      <div class="accommodation-info" style="padding: 25px;">
+        <h3 style="margin: 0 0 10px; font-size: 1.2em; color: #fff; display: flex; align-items: center; gap: 10px;">
+          Porto Novo Anilao
+          <span class="accommodation-badge" style="background: rgba(76, 175, 80, 0.2); color: #4CAF50; padding: 3px 10px; border-radius: 15px; font-size: 0.5em; font-weight: 600;">
+            <i class="fas fa-wallet"></i> Budget
+          </span>
+        </h3>
+        
+        <div class="location" style="display: flex; align-items: center; gap: 8px; color: rgba(255,255,255,0.8); margin-bottom: 15px; font-size: 0.9em;">
+          <i class="fas fa-map-marker-alt" style="color: #2196F3;"></i>
+          <span>Anilao Mabini, Batangas</span>
+        </div>
+        
+        <p style="color: rgba(255,255,255,0.9); line-height: 1.5; margin-bottom: 20px; font-size: 0.85em;">
+          Cozy beach resort in Anilao, Batangas with comfortable rooms and a peaceful seaside atmosphere. It's perfect for swimming, diving, or just relaxing by the water.
+        </p>
+        
+        <div class="amenities" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 25px;">
+          <span style="background: rgba(255,255,255,0.1); padding: 6px 12px; border-radius: 15px; font-size: 0.85em; display: flex; align-items: center; gap: 5px;">
+            <i class="fas fa-fan" style="color: #2196F3;"></i> Aircon
+          </span>
+          <span style="background: rgba(255,255,255,0.1); padding: 6px 12px; border-radius: 15px; font-size: 0.85em; display: flex; align-items: center; gap: 5px;">
+            <i class="fas fa-shower" style="color: #2196F3;"></i> Hot Shower
+          </span>
+          <span style="background: rgba(255,255,255,0.1); padding: 6px 12px; border-radius: 15px; font-size: 0.85em; display: flex; align-items: center; gap: 5px;">
+            <i class="fas fa-umbrella-beach" style="color: #2196F3;"></i> Beach Access
+          </span>
+          <span style="background: rgba(255,255,255,0.1); padding: 6px 12px; border-radius: 15px; font-size: 0.85em; display: flex; align-items: center; gap: 5px;">
+            <i class="fas fa-utensils" style="color: #2196F3;"></i> Meals Included
+          </span>
+        </div>
+        
+        <div class="accommodation-actions" style="display: flex; gap: 10px;">
+          <button class="view-details-btn" data-resort="porto-novo">
+            <i class="fas fa-info-circle"></i> Details
+          </button>
+          <button class="book-now-btn" data-resort="porto-novo">
+            <i class="fas fa-calendar-check"></i> Book Now
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Accommodation Tips Section -->
+  <div class="accommodation-tips" style="max-width: 1200px; margin: 60px auto 0; background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(10px); border-radius: 20px; padding: 30px; border: 1px solid rgba(255, 255, 255, 0.2);">
+    <h3 style="color: #2196F3; font-size: 1.5em; margin-bottom: 25px; text-align: center;">
+      <i class="fas fa-lightbulb"></i> Booking Tips for Mabini
+    </h3>
+    
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+      <div class="tip-item" style="display: flex; align-items: flex-start; gap: 15px;">
+        <div style="background: rgba(33, 150, 243, 0.2); width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+          <i class="fas fa-calendar" style="color: #2196F3;"></i>
+        </div>
+        <div>
+          <h4 style="margin: 0 0 8px; color: #fff;">Best Time to Book</h4>
+          <p style="margin: 0; color: rgba(255,255,255,0.8); font-size: 0.95em;">
+            Book 2-3 months in advance for peak season (November to April). Last-minute deals available during rainy season.
+          </p>
+        </div>
+      </div>
+      
+      <div class="tip-item" style="display: flex; align-items: flex-start; gap: 15px;">
+        <div style="background: rgba(33, 150, 243, 0.2); width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+          <i class="fas fa-tags" style="color: #2196F3;"></i>
+        </div>
+        <div>
+          <h4 style="margin: 0 0 8px; color: #fff;">Package Deals</h4>
+          <p style="margin: 0; color: rgba(255,255,255,0.8); font-size: 0.95em;">
+            Many dive resorts offer all-inclusive packages (accommodation + diving). Can save 20-30% compared to booking separately.
+          </p>
+        </div>
+      </div>
+      
+      <div class="tip-item" style="display: flex; align-items: flex-start; gap: 15px;">
+        <div style="background: rgba(33, 150, 243, 0.2); width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+          <i class="fas fa-car" style="color: #2196F3;"></i>
+        </div>
+        <div>
+          <h4 style="margin: 0 0 8px; color: #fff;">Transportation</h4>
+          <p style="margin: 0; color: rgba(255,255,255,0.8); font-size: 0.95em;">
+            Most resorts offer airport/terminal transfers. Ask about shuttle service when booking.
+          </p>
+        </div>
+      </div>
+      
+      <div class="tip-item" style="display: flex; align-items: flex-start; gap: 15px;">
+        <div style="background: rgba(33, 150, 243, 0.2); width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+          <i class="fas fa-phone" style="color: #2196F3;"></i>
+        </div>
+        <div>
+          <h4 style="margin: 0 0 8px; color: #fff;">Direct Contact</h4>
+          <p style="margin: 0; color: rgba(255,255,255,0.8); font-size: 0.95em;">
+            For better rates, try contacting resorts directly via phone/email instead of using booking platforms.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+    <!-- CULTURE -->
+    <section class="culture" id="culture">
+      <h2>Culture & Food</h2>
+      <div class="grid">
+        <!-- Local Traditions & Fiestas card -->
+        <div class="card">
+          <img src="almost fiesta.jpg" alt="Local Traditions" style="width:100%; border-radius:8px; margin-bottom:12px;">
+          <p style="display:flex; align-items:center; justify-content:center; gap:8px; font-weight:600; margin-bottom:8px;">
+            Local Traditions & Fiestas <i class="fas fa-drum" style="font-size:1em; line-height:1;"></i>
+          </p>
+          <p style="font-size:0.9em; margin-top:8px; line-height:1.5; text-align:justify;">
+            Mabini proudly celebrates its main fiesta on <strong>April 25</strong> with the 
+            <em>Yamang Dagat Festival</em>, honoring Saint Francis of Paola. 
+            Barangays like Anilao and Solo also host vibrant community fiestas throughout the year, 
+            showcasing colorful traditions, dances, and community spirit.
+          </p>
+        </div>
+
+        <div class="card">
+          <img src="Lomi and Bulalo.jpg" alt="Local Cuisine" style="width:100%; border-radius:8px; margin-bottom:12px;">
+          <p style="display:flex; align-items:center; justify-content:center; gap:8px; font-weight:600; margin-bottom:8px;">
+            Local Cuisine <i class="fas fa-fish" style="font-size:1em; line-height:1;"></i>
+          </p>
+          <p style="font-size:0.9em; line-height:1.5; text-align:justify;">
+            While Mabini has no dishes uniquely its own, it shares Batangas' culinary pride—<strong>Lomi</strong>, a rich noodle soup, and <strong>Bulalo</strong>, a hearty beef marrow stew. Fresh seafood is also common, especially in coastal barangays.
+          </p>
+        </div>
+
+        <!-- Community Spirit card -->
+        <div class="card">
+          <img src="welcoming.jpg" alt="Community Spirit" style="width:100%; border-radius:8px; margin-bottom:12px;">
+          <p style="display:flex; align-items:center; justify-content:center; gap:8px; font-weight:600; margin-bottom:8px;">
+            Community Spirit <i class="fas fa-users" style="font-size:1em; line-height:1;"></i>
+          </p>
+          <p style="font-size:0.9em; line-height:1.5; text-align:justify;">
+            Mabini residents are known for their warmth and hospitality, creating a friendly atmosphere where visitors feel instantly welcome and connected.
+          </p>
+        </div>
+      </div>
+    </section>
     
 
-   <!-- CULTURE -->
-<section class="culture" id="culture">
-  <h2>Culture & Food</h2>
-  <div class="grid">
-    <!-- Local Traditions & Fiestas card -->
-    <div class="card">
-  <img src="almost fiesta.jpg" alt="Local Traditions" style="width:100%; border-radius:8px; margin-bottom:12px;">
-  <p style="display:flex; align-items:center; justify-content:center; gap:8px; font-weight:600; margin-bottom:8px;">
-    Local Traditions & Fiestas <i class="fas fa-drum" style="font-size:1em; line-height:1;"></i>
-  </p>
-  <p style="font-size:0.9em; margin-top:8px; line-height:1.5; text-align:justify;">
-    Mabini proudly celebrates its main fiesta on <strong>April 25</strong> with the 
-    <em>Yamang Dagat Festival</em>, honoring Saint Francis of Paola. 
-    Barangays like Anilao and Solo also host vibrant community fiestas throughout the year, 
-    showcasing colorful traditions, dances, and community spirit.
-  </p>
-</div>
+    <!-- REVIEWS -->
+    <section id="reviews">
+      <h2>What Travelers Say</h2>
 
-    <div class="card">
-  <img src="Lomi and Bulalo.jpg" alt="Local Cuisine" style="width:100%; border-radius:8px; margin-bottom:12px;">
-  <p style="display:flex; align-items:center; justify-content:center; gap:8px; font-weight:600; margin-bottom:8px;">
-   </i> Local Cuisine <i class="fas fa-fish" style="font-size:1em; line-height:1;"></i>
-  </p>
-  <p style="font-size:0.9em; line-height:1.5; text-align:justify;">
-    While Mabini has no dishes uniquely its own, it shares Batangas' culinary pride—<strong>Lomi</strong>, a rich noodle soup, and <strong>Bulalo</strong>, a hearty beef marrow stew. Fresh seafood is also common, especially in coastal barangays.
-  </p>
-</div>
-
-
-<!-- Community Spirit card -->
-<div class="card">
-  <img src="welcoming.jpg" alt="Community Spirit" style="width:100%; border-radius:8px; margin-bottom:12px;">
-  <p style="display:flex; align-items:center; justify-content:center; gap:8px; font-weight:600; margin-bottom:8px;">
-    Community Spirit <i class="fas fa-users" style="font-size:1em; line-height:1;"></i>
-  </p>
-  <p style="font-size:0.9em; line-height:1.5; text-align:justify;">
-    Mabini residents are known for their warmth and hospitality, creating a friendly atmosphere where visitors feel instantly welcome and connected.
-  </p>
-</div>
-</section>
-
- <!-- REVIEWS -->
-<section id="reviews">
-  <h2>What Travelers Say</h2>
-
-  <div class="reviews-grid">
-    <!-- Review 1 -->
-    <div class="review-box">
-      <div class="review-header">
-        <img src="https://scontent.fmnl30-1.fna.fbcdn.net/v/t39.30808-6/541715042_4966744493551134_8207144014895448377_n.jpg?_nc_cat=107&ccb=1-7&_nc_sid=6ee11a&_nc_eui2=AeERivtA95G3JQj4JnQAe-NU3rOBsh9h6kLes4GyH2HqQica0aqHU3EwydCCCFMCv-57oUsZ9Cgo3Qqk_u6XQlgK&_nc_ohc=4xh12Y4wV6gQ7kNvwGnQD-y&_nc_oc=AdkTMi32HUs2US6kF5GwOBNxS851utQiBWOBP7reYst3xWzOYMGyFYZjRp6awge3nFs&_nc_zt=23&_nc_ht=scontent.fmnl30-1.fna&_nc_gid=RLgiOskounfblzAd9scMIQ&oh=00_AfbV0kLA0ZeaNtTrl6nTYMHusPfkvl9uQTQegXUPJ55pCA&oe=68DE5C8E" alt="Reviewer" class="review-photo">
-        <div>
-          <h4>Allen James Martillan</h4>
-          <div class="stars">
-            <i class="fas fa-star"></i><i class="fas fa-star"></i>
-            <i class="fas fa-star"></i><i class="fas fa-star"></i>
-            <i class="fas fa-star-half-alt"></i>
+      <div class="reviews-grid">
+        <!-- Review 1 -->
+        <div class="review-box">
+          <div class="review-header">
+            <img src="allen. m.jpg" alt="Reviewer" class="review-photo">
+            <div>
+              <h4>Allen James Martillan</h4>
+              <div class="stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                <i class="fas fa-star-half-alt"></i>
+              </div>
+            </div>
           </div>
+          <p class="review-text">"The diving in Anilao was world-class! The corals and marine life were beyond my expectations."</p>
+        </div>
+
+        <!-- Review 2 -->
+        <div class="review-box">
+          <div class="review-header">
+            <img src="cindy b..jpg" alt="Reviewer" class="review-photo">
+            <div>
+              <h4>Cindy Bulanhagui</h4>
+              <div class="stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                <i class="far fa-star"></i>
+              </div>
+            </div>
+          </div>
+          <p class="review-text">"Hiking Mt. Gulugod Baboy gave me the most magical sunrise I've ever seen. 100% worth it."</p>
+        </div>
+
+        <!-- Review 3 -->
+        <div class="review-box">
+          <div class="review-header">
+            <img src="2f15ecf9-471f-422b-ad2f-0be79f75481c.jpg" alt="Reviewer" class="review-photo">
+            <div>
+              <h4>Jashrylle Lee Abante</h4>
+              <div class="stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+              </div>
+            </div>
+          </div>
+          <p class="review-text">"The locals are so warm and welcoming. Mabini feels like a second home to me now."</p>
         </div>
       </div>
-      <p class="review-text">"The diving in Anilao was world-class! The corals and marine life were beyond my expectations."</p>
-    </div>
+      
+    </section>
 
-    <!-- Review 2 -->
-    <div class="review-box">
-      <div class="review-header">
-        <img src="https://scontent.fmnl30-1.fna.fbcdn.net/v/t39.30808-6/491011955_4156392448019030_944111639437076207_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=6ee11a&_nc_eui2=AeEhTIdNxKx2WUNPFpsvWPw9zqVJtgfqOUDOpUm2B-o5QIj4QKDRgnO7cnM1p_EnVWJSzsZyiJp7A7kr7tYyKy1y&_nc_ohc=in2YaGAuBJwQ7kNvwFYqMB0&_nc_oc=AdmWA5JGlUu6H6zqqPp131q3_lOdZMA_K9yTAYJqJAmcZlbgiujFCO7ecBJKDHmbp4s&_nc_zt=23&_nc_ht=scontent.fmnl30-1.fna&_nc_gid=tz3FjWJkTr1S4GOlK5IpfA&oh=00_AfZ19Ay9XzacDpcQ1UzEqAYdAEr-bEP3xOc89eZN_1AkeA&oe=68DE7805" alt="Reviewer" class="review-photo">
-        <div>
-          <h4>Cindy Bulanhagui</h4>
-          <div class="stars">
-            <i class="fas fa-star"></i><i class="fas fa-star"></i>
-            <i class="fas fa-star"></i><i class="fas fa-star"></i>
-            <i class="far fa-star"></i>
+    <!-- CONTACT -->
+    <section id="contact">
+      <h2>Get in Touch</h2>
+
+      <div class="contact-container">
+        <!-- Contact Info -->
+        <div class="contact-card">
+          <h3><i class="fas fa-map-marker-alt"></i> Location</h3>
+          <p>Mabini, Batangas, Philippines</p>
+
+          <h3><i class="fas fa-phone"></i> Phone</h3>
+          <p>+63 912 345 6789</p>
+
+          <h3><i class="fas fa-envelope"></i> Email</h3>
+          <p>info@mabinitourism.ph</p>
+
+          <div style="margin-top:20px;">
+            <a href="https://mail.google.com/mail/u/0/#inbox?compose=CllgCJvmZlLtndmMVQlCZxbLksxMZxcbgKfzVlffVXvRqgmZDjxKCnrgtqGnQbNSQxNzkTVLvSB"><i class="fas fa-paper-plane"></i> Send Email</a>
           </div>
         </div>
-      </div>
-      <p class="review-text">"Hiking Mt. Gulugod Baboy gave me the most magical sunrise I've ever seen. 100% worth it."</p>
-    </div>
 
-    <!-- Review 3 -->
-    <div class="review-box">
-      <div class="review-header">
-        <img src="2f15ecf9-471f-422b-ad2f-0be79f75481c.jpg" alt="Reviewer" class="review-photo">
-        <div>
-          <h4>Jashrylle Lee Abante</h4>
-          <div class="stars">
-            <i class="fas fa-star"></i><i class="fas fa-star"></i>
-            <i class="fas fa-star"></i><i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-          </div>
+        <!-- Map -->
+        <div class="contact-card">
+          <h3><i class="fas fa-map"></i> Find Us</h3>
+          <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7724.156936282066!2d120.8823!3d13.7422!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x33bd05c9f4b728e5%3A0x5d9a9c56e9db!2sMabini%2C%20Batangas!5e0!3m2!1sen!2sph!4v1697440000000" 
+            width="100%" 
+            height="250" 
+            style="border:0; border-radius:12px;" 
+            allowfullscreen 
+            loading="lazy">
+          </iframe>
         </div>
       </div>
-      <p class="review-text">"The locals are so warm and welcoming. Mabini feels like a second home to me now."</p>
-    </div>
-  </div>
-</section>
-
-
-
-  <!-- CONTACT -->
-<section id="contact">
-  <h2>Get in Touch</h2>
-
-  <div class="contact-container">
-    <!-- Contact Info -->
-    <div class="contact-card">
-      <h3><i class="fas fa-map-marker-alt"></i> Location</h3>
-      <p>Mabini, Batangas, Philippines</p>
-
-      <h3><i class="fas fa-phone"></i> Phone</h3>
-      <p>+63 912 345 6789</p>
-
-      <h3><i class="fas fa-envelope"></i> Email</h3>
-      <p>info@mabinitourism.ph</p>
-
-      <div style="margin-top:20px;">
-        <a href="mailto:tourism@mabini.gov.ph"><i class="fas fa-paper-plane"></i> Send Email</a>
-      </div>
-    </div>
-
-    <!-- Map -->
-    <div class="contact-card">
-      <h3><i class="fas fa-map"></i> Find Us</h3>
-      <iframe 
-        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7724.156936282066!2d120.8823!3d13.7422!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x33bd05c9f4b728e5%3A0x5d9a9c56e9db!2sMabini%2C%20Batangas!5e0!3m2!1sen!2sph!4v1697440000000" 
-        width="100%" 
-        height="250" 
-        style="border:0; border-radius:12px;" 
-        allowfullscreen 
-        loading="lazy">
-      </iframe>
-    </div>
-  </div>
-</section>
-
+    </section>
 
     <!-- FOOTER -->
     <footer>
@@ -1085,24 +3518,28 @@
     </footer>
   </div>
 
+  <!-- MODALS -->
+  <div id="detailsModal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal">&times;</span>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <div id="bookingModal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal">&times;</span>
+      <div id="bookingContent"></div>
+    </div>
+  </div>
+
   <script>
     // MENU TOGGLE
     const toggle = document.querySelector('.menu-toggle');
-    const nav = document.querySelector('nav');
+    const nav = document.querySelector('nav ul');
 
     toggle.addEventListener('click', () => {
       nav.classList.toggle('active');
-      toggle.setAttribute('aria-expanded', nav.classList.contains('active'));
-    });
-
-    // Close mobile menu when clicking on a link
-    document.querySelectorAll('.nav-link').forEach(link => {
-      link.addEventListener('click', () => {
-        if (window.innerWidth <= 768) {
-          nav.classList.remove('active');
-          toggle.setAttribute('aria-expanded', 'false');
-        }
-      });
     });
 
     // CAROUSEL
@@ -1112,56 +3549,31 @@
     const next = document.querySelector('.next');
 
     function showSlide(index){
-      // Handle wrap-around
-      if (index >= slides.length) {
-        slideIndex = 0;
-      } else if (index < 0) {
-        slideIndex = slides.length - 1;
-      } else {
-        slideIndex = index;
-      }
+      if (index >= slides.length) slideIndex = 0;
+      else if (index < 0) slideIndex = slides.length - 1;
+      else slideIndex = index;
       
       slides.forEach(slide => slide.classList.remove('active'));
       slides[slideIndex].classList.add('active');
     }
 
-    function nextSlide(){
-      showSlide(slideIndex + 1);
-    }
+    function nextSlide(){ showSlide(slideIndex + 1); }
+    function prevSlide(){ showSlide(slideIndex - 1); }
 
-    function prevSlide(){
-      showSlide(slideIndex - 1);
-    }
+    if (next) next.addEventListener('click', nextSlide);
+    if (prev) prev.addEventListener('click', prevSlide);
 
-    next.addEventListener('click', nextSlide);
-    prev.addEventListener('click', prevSlide);
-
-    // Auto slide every 5s
     setInterval(nextSlide, 5000);
 
-    // Touch swipe for mobile carousel
-    let touchStartX = 0;
-    let touchEndX = 0;
-    
-    const carousel = document.querySelector('.carousel');
-    
-    carousel.addEventListener('touchstart', e => {
-      touchStartX = e.changedTouches[0].screenX;
+    // Interactive Stats
+    document.querySelectorAll('.stat-item').forEach(stat => {
+      stat.addEventListener('click', function() {
+        this.style.transform = 'scale(0.95)';
+        setTimeout(() => {
+          this.style.transform = '';
+        }, 200);
+      });
     });
-    
-    carousel.addEventListener('touchend', e => {
-      touchEndX = e.changedTouches[0].screenX;
-      handleSwipe();
-    });
-    
-    function handleSwipe() {
-      if (touchEndX < touchStartX - 50) {
-        nextSlide(); // Swipe left
-      }
-      if (touchEndX > touchStartX + 50) {
-        prevSlide(); // Swipe right
-      }
-    }
 
     // Animate elements on scroll
     const observerOptions = {
@@ -1186,81 +3598,599 @@
       observer.observe(el);
     });
 
-    // Create particle background
-    function createParticles() {
-      const particlesContainer = document.getElementById('particles-js');
-      const particleCount = 30;
-      
-      for (let i = 0; i < particleCount; i++) {
-        const particle = document.createElement('div');
-        particle.className = 'particle';
-        
-        // Random size and position
-        const size = Math.random() * 10 + 5;
-        const left = Math.random() * 100;
-        const animationDuration = Math.random() * 20 + 10;
-        
-        particle.style.width = `${size}px`;
-        particle.style.height = `${size}px`;
-        particle.style.left = `${left}%`;
-        particle.style.animationDuration = `${animationDuration}s`;
-        particle.style.animationDelay = `${Math.random() * 5}s`;
-        
-        particlesContainer.appendChild(particle);
-      }
-    }
-
-    // Initialize particles
-    createParticles();
-
-    // Smooth scrolling for navigation links
-    document.querySelectorAll('.nav-link').forEach(link => {
+    // Smooth scrolling
+    document.querySelectorAll('.nav-link, .btn-primary, .btn-secondary, .quick-link').forEach(link => {
       link.addEventListener('click', function(e) {
-        e.preventDefault();
-        const targetId = this.getAttribute('href');
-        const targetSection = document.querySelector(targetId);
-        
-        window.scrollTo({
-          top: targetSection.offsetTop - 80,
-          behavior: 'smooth'
-        });
-        
-        // Update active nav link
-        document.querySelectorAll('.nav-link').forEach(item => {
-          item.classList.remove('active');
-        });
-        this.classList.add('active');
+        const href = this.getAttribute('href');
+        if (href.startsWith('#')) {
+          e.preventDefault();
+          const target = document.querySelector(href);
+          if (target) {
+            window.scrollTo({
+              top: target.offsetTop - 80,
+              behavior: 'smooth'
+            });
+          }
+        }
       });
     });
 
-    // Highlight active section in navigation
-    window.addEventListener('scroll', function() {
-      const sections = document.querySelectorAll('section');
-      const navLinks = document.querySelectorAll('.nav-link');
+    // Weather simulation (for demo purposes)
+    function updateWeather() {
+      const weatherIcons = ['fa-sun', 'fa-cloud-sun', 'fa-cloud', 'fa-cloud-showers-heavy'];
+      const conditions = ['Sunny', 'Partly Cloudy', 'Cloudy', 'Rainy'];
+      const temps = [28, 27, 26, 25];
       
-      let current = '';
-      sections.forEach(section => {
-        const sectionTop = section.offsetTop;
-        const sectionHeight = section.clientHeight;
-        if (pageYOffset >= sectionTop - 100) {
-          current = section.getAttribute('id');
-        }
+      const random = Math.floor(Math.random() * 4);
+      const icon = document.querySelector('.weather-icon i');
+      const temp = document.querySelector('.weather-temp');
+      const condition = document.querySelector('.weather-condition');
+      
+      icon.className = `fas ${weatherIcons[random]}`;
+      temp.textContent = `${temps[random]}°C`;
+      condition.textContent = conditions[random];
+      
+      // Update time
+      const timeEl = document.querySelector('.weather-location small');
+      if (timeEl) {
+        timeEl.innerHTML = `<i class="fas fa-sync-alt"></i> Updated just now`;
+      }
+    }
+
+    // Update weather every 30 seconds (demo)
+    setInterval(updateWeather, 30000);
+
+    // Interactive period items
+    document.querySelectorAll('.period-item').forEach(item => {
+      item.addEventListener('click', function() {
+        const status = this.querySelector('.period-status');
+        const originalText = status.textContent;
+        status.textContent = 'Selected ✓';
+        status.style.background = 'rgba(255, 183, 3, 0.3)';
+        status.style.color = '#ffb703';
+        
+        setTimeout(() => {
+          status.textContent = originalText;
+          if (originalText === 'Best') {
+            status.className = 'period-status status-best';
+          } else if (originalText === 'Good') {
+            status.className = 'period-status status-good';
+          } else {
+            status.className = 'period-status status-fair';
+          }
+        }, 2000);
       });
-      
-      navLinks.forEach(link => {
-        link.classList.remove('active');
-        if (link.getAttribute('href') === `#${current}`) {
-          link.classList.add('active');
+    });
+
+    // Close mobile menu on link click
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        if (window.innerWidth <= 768) {
+          nav.classList.remove('active');
         }
       });
     });
 
     // Handle window resize
-    window.addEventListener('resize', function() {
-      // Close mobile menu if switching to desktop
+    window.addEventListener('resize', () => {
       if (window.innerWidth > 768) {
         nav.classList.remove('active');
-        toggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    // Resort Data
+    const resortData = {
+      'la-chevrerie': {
+        name: 'La Chevrerie Resort',
+        category: 'luxury dive',
+        price: 'From ₱11,000/night',
+        rating: '4.8',
+        location: 'Barangay Ligaya, Anilao, Mabini, Batangas',
+        description: 'Premier luxury dive resort with private beach access, infinity pool, and a PADI 5-Star Dive Center. Perfect for relaxation and adventure.',
+        amenities: ['WiFi', 'Pool', 'Restaurant', 'Dive Center', 'Spa', 'Beach Access'],
+        rooms: [
+          { type: 'Ocean View Room', price: 11000, capacity: 2 },
+          { type: 'Beachfront Villa', price: 9000, capacity: 4 },
+          { type: 'Dive Package Suite', price: 7000, capacity: 3 }
+        ],
+        images: ['le vierve.avif', 'https://www.lachevrerie-resorts.com/gallery/resort-pic15.jpg', 'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1c/86/a2/12/photo1jpg.jpg?w=1200&h=-1&s=1'],
+        checkIn: '2:00 PM',
+        checkOut: '12:00 PM',
+        contact: '+63 912 345 6789',
+        email: 'reservation@lachevrerie.com'
+      },
+      'vivere-azure': {
+        name: 'Vivere Azure Resort',
+        category: 'luxury dive',
+        price: 'From ₱20,000/night',
+        rating: '4.8',
+        location: 'Barangay Aguada, San Teodoro, Mabini, Batangas',
+        description: 'Boutique luxury seaside resort with stunning ocean views, cliffside pool, and serene private setting. Perfect for couples, intimate getaways, and relaxation close to nature.',
+        amenities: ['WiFi', 'Lounge Access', 'Pool', 'Restaurant', 'Beach Access'],
+        rooms: [
+          { type: 'Cliffside Suite', price: 20000, capacity: 2 },
+          { type: 'Ocean View Villa', price: 15000, capacity: 3 },
+          { type: 'Premium Pool Suite', price: 10000, capacity: 4 }
+        ],
+        images: ['vivere azure.avif', 'https://vivereazure.com/wp-content/uploads/2022/02/Casas-At-The-Villa-768x512.jpg', 'https://vivereazure.com/wp-content/uploads/2022/02/Azure-600.jpg'],
+        checkIn: '2:00 PM',
+        checkOut: '12:00 PM',
+        contact: '+63 912 345 6789',
+        email: 'reservation@vivereazure.com'
+      },
+      'solitude-acacia': {
+        name: 'Solitude Acacia Resort',
+        category: 'luxury dive',
+        price: 'From ₱12,380/night',
+        rating: '4.8',
+        location: 'Brgy Ligaya, Mabini, Batangas',
+        description: 'Offers a peaceful escape surrounded by lush greenery, serene landscapes, and cozy accommodations, perfect for relaxation and reconnecting with nature.',
+        amenities: ['WiFi', 'Pool', 'Dining', 'Wellness'],
+        rooms: [
+          { type: 'Garden View Room', price: 12380, capacity: 2 },
+          { type: 'Premium Suite', price: 10300, capacity: 3 },
+          { type: 'Family Villa', price: 7300, capacity: 5 }
+        ],
+        images: ['solitude-acacia-resort.jpg', 'https://solitude.world/wp-content/uploads/slider/cache/386477776f95b7cf341f38da27638c73/SolitudeAcaciaResort-7-1.jpg', 'https://solitude.world/wp-content/uploads/2023/12/Solitude-Acacia-Resort-Rooms-.jpg'],
+        checkIn: '2:00 PM',
+        checkOut: '12:00 PM',
+        contact: '+63 912 345 6789',
+        email: 'reservation@solitudeacacia.com'
+      },
+      'philip-ann': {
+        name: 'The Philip Ann Resort',
+        category: 'midrange dive',
+        price: 'From ₱5,000/night',
+        rating: '4.5',
+        location: 'Anilao Mabini, Mabini',
+        description: 'Offers cozy beachfront rooms, a pool, and relaxing spa facilities. Guests can enjoy diving, snorkeling, and other water activities while taking in stunning sunset views.',
+        amenities: ['WiFi', 'Dive Packages', 'Parking'],
+        rooms: [
+          { type: 'Standard Room', price: 5000, capacity: 2 },
+          { type: 'Beachfront Room', price: 3500, capacity: 3 },
+          { type: 'Dive Package Room', price: 2500, capacity: 2 }
+        ],
+        images: ['philip ann.webp', 'https://images.trvl-media.com/lodging/97000000/96720000/96715000/96714969/3173715c.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill', 'https://q-xx.bstatic.com/xdata/images/hotel/max500/528078404.jpg?k=168f6b8a87bad5df6c7d770a26aff5177ae3916ef319c5a8ef11f6ba66a3bf21&o='],
+        checkIn: '2:00 PM',
+        checkOut: '12:00 PM',
+        contact: '+63 912 345 6789',
+        email: 'reservation@philipann.com'
+      },
+      'camp-netanya': {
+        name: 'Camp Netanya Resort',
+        category: 'midrange dive',
+        price: 'From ₱8,500/night',
+        rating: '4.5',
+        location: 'Brgy. Ligaya, Mabini',
+        description: 'A seaside getaway with Greek-inspired architecture, stunning sea views, and relaxing infinity pools.',
+        amenities: ['WiFi', 'Beachfront', 'Dive Packages', 'Parking'],
+        rooms: [
+          { type: 'Greek Style Room', price: 8000, capacity: 2 },
+          { type: 'Sea View Suite', price: 6000, capacity: 3 },
+          { type: 'Infinity Pool Villa', price: 4000, capacity: 4 }
+        ],
+        images: ['camp-netanya.jpg', 'https://cf.bstatic.com/xdata/images/hotel/max1024x768/297646886.jpg?k=1cc7430b3b237d445569d8c9875bae2e03d3dd63e39d4f7adf3f93b0cd0515c5&o=', 'https://images.trvl-media.com/lodging/16000000/15970000/15968000/15967910/05e76c5b.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill'],
+        checkIn: '2:00 PM',
+        checkOut: '12:00 PM',
+        contact: '+63 912 345 6789',
+        email: 'reservation@campnetanya.com'
+      },
+      'lilom-resort': {
+        name: 'Lilom Resort Anilao',
+        category: 'midrange dive',
+        price: 'From ₱7,000/night',
+        rating: '4.5',
+        location: 'Anilao, Mabini, Batangas',
+        description: 'Is a peaceful beachside retreat in Anilao with comfortable cottages and a calm, relaxing vibe. It\'s a great spot for swimming, snorkeling, and enjoying quiet sunsets by the sea.',
+        amenities: ['WiFi', 'Beachfront', 'Parking'],
+        rooms: [
+          { type: 'Beach Cottage', price: 7000, capacity: 2 },
+          { type: 'Family Cottage', price: 4000, capacity: 4 },
+          { type: 'Deluxe Room', price: 2500, capacity: 3 }
+        ],
+        images: ['lilom-resort.jpg', 'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0e/9c/01/72/lilom-resort.jpg?w=900&h=-1&s=1', 'https://images.summitmedia-digital.com/spotph/images/2018/05/21/lilomresort2.jpg'],
+        checkIn: '2:00 PM',
+        checkOut: '12:00 PM',
+        contact: '+63 912 345 6789',
+        email: 'reservation@lilomresort.com'
+      },
+      'sea-spring': {
+        name: 'Sea Spring Resort',
+        category: 'budget',
+        price: 'From ₱3,000/night',
+        rating: '4.2',
+        location: 'Brgy, Mainit, Mabini, Batangas',
+        description: 'Family-friendly with pools, waterslides, and natural hot springs.',
+        amenities: ['Aircon', 'Hot Shower', 'Beach Access', 'Meals Included'],
+        rooms: [
+          { type: 'Standard Room', price: 3000, capacity: 2 },
+          { type: 'Family Room', price: 2200, capacity: 4 },
+          { type: 'Pool View Room', price: 1800, capacity: 3 }
+        ],
+        images: ['sea spring resort.jpg', 'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/16/03/3a/15/caption.jpg?w=900&h=-1&s=1', 'https://cf.bstatic.com/xdata/images/hotel/max1024x768/537378759.jpg?k=3bb251a7e9d04f16bdc793cc7984c152e278551185e0a5982c8d2dbf7d027a75&o='],
+        checkIn: '2:00 PM',
+        checkOut: '12:00 PM',
+        contact: '+63 912 345 6789',
+        email: 'reservation@seaspring.com'
+      },
+      'paradiso-rito': {
+        name: 'Paradiso Rito',
+        category: 'budget',
+        price: 'From ₱2,500/night',
+        rating: '4.2',
+        location: 'Mabini, Batangas',
+        description: 'Is a relaxing beach resort in Mabini, Batangas with comfortable rooms and a peaceful seaside setting.',
+        amenities: ['Aircon', 'Hot Shower', 'WiFi', 'Beach Access', 'Meals Included'],
+        rooms: [
+          { type: 'Basic Room', price: 2500, capacity: 2 },
+          { type: 'Beach View Room', price: 3200, capacity: 2 },
+          { type: 'Family Room', price: 4000, capacity: 4 }
+        ],
+        images: ['paradiso rito.jpg', 'https://q-xx.bstatic.com/xdata/images/hotel/max500/545845248.jpg?k=1016efe2e3160f4553e17bf2f6cd38565a22f421a6fbf6cfbbeba09ec2ead90f&o=', 'https://q-xx.bstatic.com/xdata/images/hotel/max500/545845239.jpg?k=8a0fea1605baded85f1560e9fa22ad66c2117236482574c2bc13d340e4839f66&o='],
+        checkIn: '2:00 PM',
+        checkOut: '12:00 PM',
+        contact: '+63 912 345 6789',
+        email: 'reservation@paradisorito.com'
+      },
+      'porto-novo': {
+        name: 'Porto Novo Anilao',
+        category: 'budget',
+        price: 'From ₱3,500/night',
+        rating: '4.2',
+        location: 'Anilao Mabini, Batangas',
+        description: 'Cozy beach resort in Anilao, Batangas with comfortable rooms and a peaceful seaside atmosphere. It\'s perfect for swimming, diving, or just relaxing by the water.',
+        amenities: ['Aircon', 'Hot Shower', 'Beach Access', 'Meals Included'],
+        rooms: [
+          { type: 'Standard Room', price: 3500, capacity: 2 },
+          { type: 'Beachfront Room', price: 4500, capacity: 3 },
+          { type: 'Dive Package Room', price: 6000, capacity: 2 }
+        ],
+        images: ['porto novo.jpg', 'https://res.klook.com/klook-hotel/image/upload/w_750,c_fill,q_85/s10akd/1z62112000g2ohi6sF48D.jpg', 'https://images.trvl-media.com/lodging/111000000/110820000/110810500/110810458/4ee16924.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill'],
+        checkIn: '2:00 PM',
+        checkOut: '12:00 PM',
+        contact: '+63 912 345 6789',
+        email: 'reservation@portonovo.com'
+      }
+    };
+
+    // Accommodation Filter Functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      const accommodationCards = document.querySelectorAll('.accommodation-card');
+      
+      // Filter accommodation cards
+      filterButtons.forEach(button => {
+        button.addEventListener('click', function() {
+          // Remove active class from all buttons
+          filterButtons.forEach(btn => btn.classList.remove('active'));
+          // Add active class to clicked button
+          this.classList.add('active');
+          
+          const filterValue = this.getAttribute('data-filter');
+          
+          // Show/hide cards based on filter
+          accommodationCards.forEach(card => {
+            if (filterValue === 'all') {
+              card.style.display = 'block';
+            } else if (card.classList.contains(filterValue)) {
+              card.style.display = 'block';
+            } else {
+              card.style.display = 'none';
+            }
+          });
+          
+          // Animate visible cards
+          setTimeout(() => {
+            document.querySelectorAll('.accommodation-card[style="display: block;"]').forEach((card, index) => {
+              setTimeout(() => {
+                card.style.opacity = '1';
+                card.style.transform = 'translateY(0)';
+              }, index * 100);
+            });
+          }, 10);
+        });
+      });
+      
+      // View Details Button Functionality
+      document.querySelectorAll('.view-details-btn').forEach(button => {
+        button.addEventListener('click', function() {
+          const resortId = this.getAttribute('data-resort');
+          showDetailsModal(resortId);
+        });
+      });
+      
+      // Book Now Button Functionality
+      document.querySelectorAll('.book-now-btn').forEach(button => {
+        button.addEventListener('click', function() {
+          const resortId = this.getAttribute('data-resort');
+          showBookingModal(resortId);
+        });
+      });
+      
+      // Animate accommodation cards on scroll
+      const accommodationObserver = new IntersectionObserver(function(entries) {
+        entries.forEach((entry, index) => {
+          if (entry.isIntersecting) {
+            setTimeout(() => {
+              entry.target.style.opacity = '1';
+              entry.target.style.transform = 'translateY(0)';
+            }, index * 200);
+          }
+        });
+      }, { threshold: 0.1 });
+      
+      accommodationCards.forEach(card => {
+        accommodationObserver.observe(card);
+      });
+    });
+
+    // Show Details Modal
+    function showDetailsModal(resortId) {
+      const resort = resortData[resortId];
+      if (!resort) return;
+      
+      const modalContent = `
+        <div class="resort-details">
+          <div class="details-gallery">
+            <img src="${resort.images[0]}" alt="${resort.name}" class="main-image">
+            <div class="image-thumbnails">
+              ${resort.images.map((img, index) => `
+                <img src="${img}" alt="${resort.name} ${index + 1}" class="thumbnail ${index === 0 ? 'active' : ''}">
+              `).join('')}
+            </div>
+          </div>
+          <div class="details-info">
+            <h2>${resort.name}</h2>
+            <div style="display: flex; gap: 15px; margin-bottom: 20px; flex-wrap: wrap;">
+              <span style="background: rgba(33, 150, 243, 0.2); padding: 5px 15px; border-radius: 20px;">
+                ${resort.price}
+              </span>
+              <span style="background: rgba(255, 215, 0, 0.2); color: #FFD700; padding: 5px 15px; border-radius: 20px;">
+                <i class="fas fa-star"></i> ${resort.rating}
+              </span>
+              <span style="background: ${
+                resort.category.includes('luxury') ? 'rgba(255, 215, 0, 0.2)' : 
+                resort.category.includes('midrange') ? 'rgba(33, 150, 243, 0.2)' : 
+                'rgba(76, 175, 80, 0.2)'
+              }; color: ${
+                resort.category.includes('luxury') ? '#FFD700' : 
+                resort.category.includes('midrange') ? '#2196F3' : 
+                '#4CAF50'
+              }; padding: 5px 15px; border-radius: 20px;">
+                ${resort.category.includes('luxury') ? 'Luxury' : resort.category.includes('midrange') ? 'Mid-Range' : 'Budget'}
+                ${resort.category.includes('dive') ? ' • Dive Resort' : ''}
+              </span>
+            </div>
+            <p style="display: flex; align-items: center; gap: 8px; margin-bottom: 15px;">
+              <i class="fas fa-map-marker-alt" style="color: #2196F3;"></i>
+              ${resort.location}
+            </p>
+            <p style="margin: 20px 0; line-height: 1.6;">${resort.description}</p>
+            
+            <h3 style="color: #2196F3; margin: 25px 0 15px;"><i class="fas fa-th-list"></i> Amenities</h3>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px;">
+              ${resort.amenities.map(amenity => `
+                <span style="background: rgba(255,255,255,0.1); padding: 6px 12px; border-radius: 15px; font-size: 0.85em; display: flex; align-items: center; gap: 5px;">
+                  <i class="fas fa-check" style="color: #2196F3;"></i> ${amenity}
+                </span>
+              `).join('')}
+            </div>
+            
+            <h3 style="color: #2196F3; margin: 25px 0 15px;"><i class="fas fa-info-circle"></i> Details</h3>
+            <ul class="details-list">
+              <li><span><i class="fas fa-door-open"></i> Check-in Time:</span><span>${resort.checkIn}</span></li>
+              <li><span><i class="fas fa-door-closed"></i> Check-out Time:</span><span>${resort.checkOut}</span></li>
+              <li><span><i class="fas fa-phone"></i> Contact:</span><span>${resort.contact}</span></li>
+              <li><span><i class="fas fa-envelope"></i> Email:</span><span>${resort.email}</span></li>
+            </ul>
+            
+            <button class="submit-booking book-from-details" data-resort="${resortId}" style="margin-top: 25px;">
+              <i class="fas fa-calendar-check"></i> Book This Resort
+            </button>
+          </div>
+        </div>
+      `;
+      
+      document.getElementById('modalContent').innerHTML = modalContent;
+      document.getElementById('detailsModal').style.display = 'block';
+      
+      // Add thumbnail click functionality
+      document.querySelectorAll('.thumbnail').forEach(thumb => {
+        thumb.addEventListener('click', function() {
+          document.querySelectorAll('.thumbnail').forEach(t => t.classList.remove('active'));
+          this.classList.add('active');
+          document.querySelector('.main-image').src = this.src;
+        });
+      });
+      
+      // Add book button in modal
+      document.querySelector('.book-from-details').addEventListener('click', function() {
+        const resortId = this.getAttribute('data-resort');
+        document.getElementById('detailsModal').style.display = 'none';
+        showBookingModal(resortId);
+      });
+    }
+
+    // Show Booking Modal
+    function showBookingModal(resortId) {
+      const resort = resortData[resortId];
+      if (!resort) return;
+      
+      // Set default dates
+      const today = new Date().toISOString().split('T')[0];
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      const tomorrowStr = tomorrow.toISOString().split('T')[0];
+      
+      const bookingContent = `
+        <h2 style="color: #2196F3; text-align: center; margin-bottom: 30px;">
+          <i class="fas fa-calendar-check"></i> Book ${resort.name}
+        </h2>
+        
+        <div class="booking-form">
+          <div class="form-group">
+            <label for="fullName"><i class="fas fa-user"></i> Full Name</label>
+            <input type="text" id="fullName" placeholder="Enter your full name" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="email"><i class="fas fa-envelope"></i> Email Address</label>
+            <input type="email" id="email" placeholder="your@email.com" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="phone"><i class="fas fa-phone"></i> Phone Number</label>
+            <input type="tel" id="phone" placeholder="+63 912 345 6789" required>
+          </div>
+          
+          <div class="date-group">
+            <div class="form-group">
+              <label for="checkIn"><i class="fas fa-calendar-plus"></i> Check-in Date</label>
+              <input type="date" id="checkIn" value="${today}" min="${today}" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="checkOut"><i class="fas fa-calendar-minus"></i> Check-out Date</label>
+              <input type="date" id="checkOut" value="${tomorrowStr}" min="${tomorrowStr}" required>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="guests"><i class="fas fa-users"></i> Number of Guests</label>
+            <select id="guests" required>
+              <option value="1">1 Guest</option>
+              <option value="2" selected>2 Guests</option>
+              <option value="3">3 Guests</option>
+              <option value="4">4 Guests</option>
+              <option value="5">5+ Guests</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label><i class="fas fa-bed"></i> Room Type</label>
+            <div class="room-selection">
+              ${resort.rooms.map((room, index) => `
+                <div class="room-option ${index === 0 ? 'selected' : ''}" data-price="${room.price}">
+                  <h4>${room.type}</h4>
+                  <p>Sleeps ${room.capacity} • ${room.type.includes('Beach') ? 'Beach View' : 'Standard View'}</p>
+                  <div class="room-price">₱${room.price.toLocaleString()}/night</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="specialRequests"><i class="fas fa-comment"></i> Special Requests</label>
+            <textarea id="specialRequests" rows="3" placeholder="Any special requirements or requests..."></textarea>
+          </div>
+          
+          <div class="total-price">
+            <span>Estimated Total: </span>
+            <span id="totalPrice">${resort.price}</span>
+          </div>
+          
+          <button type="submit" class="submit-booking" id="submitBooking">
+            <i class="fas fa-paper-plane"></i> Submit Booking Request
+          </button>
+          
+          <p style="text-align: center; font-size: 0.9em; color: rgba(255,255,255,0.7); margin-top: 20px;">
+            <i class="fas fa-info-circle"></i> You'll receive a confirmation email within 24 hours
+          </p>
+        </div>
+      `;
+      
+      document.getElementById('bookingContent').innerHTML = bookingContent;
+      document.getElementById('bookingModal').style.display = 'block';
+      
+      // Add room selection functionality
+      document.querySelectorAll('.room-option').forEach(option => {
+        option.addEventListener('click', function() {
+          document.querySelectorAll('.room-option').forEach(o => o.classList.remove('selected'));
+          this.classList.add('selected');
+          updateTotalPrice();
+        });
+      });
+      
+      // Update total price when dates or guests change
+      document.getElementById('guests').addEventListener('change', updateTotalPrice);
+      document.getElementById('checkIn').addEventListener('change', updateTotalPrice);
+      document.getElementById('checkOut').addEventListener('change', updateTotalPrice);
+      
+      // Form submission
+      document.getElementById('submitBooking').addEventListener('click', function(e) {
+        e.preventDefault();
+        const formData = {
+          resort: resort.name,
+          name: document.getElementById('fullName').value,
+          email: document.getElementById('email').value,
+          phone: document.getElementById('phone').value,
+          checkIn: document.getElementById('checkIn').value,
+          checkOut: document.getElementById('checkOut').value,
+          guests: document.getElementById('guests').value,
+          requests: document.getElementById('specialRequests').value,
+          total: document.getElementById('totalPrice').textContent
+        };
+        
+        if (!formData.name || !formData.email || !formData.phone) {
+          alert('Please fill in all required fields.');
+          return;
+        }
+        
+        // Show success message
+        alert(`✅ Booking Submitted!\n\nThank you, ${formData.name}!\n\nWe have received your booking request for ${resort.name}.\nA confirmation email will be sent to ${formData.email}.\n\nTotal: ${formData.total}\n\nWe will contact you within 24 hours to confirm your booking.`);
+        
+        document.getElementById('bookingModal').style.display = 'none';
+        resetForm();
+      });
+      
+      // Initial price calculation
+      updateTotalPrice();
+    }
+
+    // Update total price calculation
+    function updateTotalPrice() {
+      const selectedRoom = document.querySelector('.room-option.selected');
+      if (!selectedRoom) return;
+      
+      const roomPrice = parseInt(selectedRoom.dataset.price);
+      const guests = parseInt(document.getElementById('guests').value);
+      const checkIn = new Date(document.getElementById('checkIn').value);
+      const checkOut = new Date(document.getElementById('checkOut').value);
+      
+      if (checkIn && checkOut && !isNaN(checkIn) && !isNaN(checkOut)) {
+        const nights = Math.ceil((checkOut - checkIn) / (1000 * 60 * 60 * 24));
+        if (nights > 0) {
+          const total = roomPrice * nights;
+          document.getElementById('totalPrice').textContent = `₱${total.toLocaleString()}`;
+        }
+      }
+    }
+
+    function resetForm() {
+      // Reset form fields (optional)
+    }
+
+    // Close modals when clicking X
+    document.querySelectorAll('.close-modal').forEach(closeBtn => {
+      closeBtn.addEventListener('click', function() {
+        document.getElementById('detailsModal').style.display = 'none';
+        document.getElementById('bookingModal').style.display = 'none';
+      });
+    });
+
+    // Close modals when clicking outside
+    window.addEventListener('click', function(e) {
+      if (e.target.classList.contains('modal')) {
+        document.getElementById('detailsModal').style.display = 'none';
+        document.getElementById('bookingModal').style.display = 'none';
+      }
+    });
+
+    // Close modals with Escape key
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        document.getElementById('detailsModal').style.display = 'none';
+        document.getElementById('bookingModal').style.display = 'none';
       }
     });
   </script>
